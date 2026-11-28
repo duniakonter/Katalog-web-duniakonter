@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUNIA KONTER • BAGUS AKSESORIS HP</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #f59e0b;
+      --green: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .badge-info {
+      background: rgba(255,255,255,0.16);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .thumb {
+      width: 100%;
+      height: 82px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 11px;
+      margin-bottom: 8px;
+      text-align: center;
+      padding: 4px;
+    }
+    .sub-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+    }
+    .prod-name {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+    .prod-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .add-btn {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn:active { transform: scale(0.98); }
+
+    .floating-cart {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      max-width: 932px;
+      margin: 0 auto;
+      background: var(--accent);
+      color: #111827;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 30;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.65);
+      z-index: 50;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-card {
+      max-width: 540px;
+      margin: 24px auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 8px 0;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .input-field {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .wa-btn {
+      width: 100%;
+      margin-top: 12px;
+      border: none;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .clear-btn {
+      width: 100%;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1 class="brand-title">DUNIA KONTER</h1>
+        <div class="brand-sub">BAGUS AKSESORIS HANDPHONE • Katalog &amp; Order WA</div>
+      </div>
+      <div class="badge-info">Tanpa Aplikasi</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <input id="searchInput" class="search-box" type="text" placeholder="Cari tipe HP atau barang (cth: Y20, A12, Note 9, LCD, ESD)..." oninput="renderProducts()" />
+
+    <div class="cats" id="categoryBar">
+      <button class="cat-btn active" data-cat="ALL" onclick="setCategory('ALL')">Semua (354)</button>
+      <button class="cat-btn" data-cat="TEMPERED GLASS" onclick="setCategory('TEMPERED GLASS')">Anti Gores (9)</button>
+      <button class="cat-btn" data-cat="LCD" onclick="setCategory('LCD')">LCD (85)</button>
+      <button class="cat-btn" data-cat="FLEXIBLE" onclick="setCategory('FLEXIBLE')">Flexible (92)</button>
+      <button class="cat-btn" data-cat="KEYPAD" onclick="setCategory('KEYPAD')">Keypad (168)</button>
+    </div>
+
+    <div class="meta-bar">
+      <span id="countInfo">Memuat produk...</span>
+      <span>Harga Final</span>
+    </div>
+
+    <div id="productGrid" class="grid"></div>
+  </div>
+
+  <button class="floating-cart" onclick="openCart()">
+    <span>Keranjang (<span id="cartQty">0</span>)</span>
+    <span id="cartTotalBar">Rp 0</span>
+  </button>
+
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Keranjang Pesanan</strong>
+        <button class="close-btn" onclick="closeCart()">Tutup</button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div style="margin-top: 12px;">
+        <strong style="font-size: 12px;">Data Pembeli / Konter:</strong>
+        <input id="buyerName" class="input-field" type="text" placeholder="Nama Pembeli / Nama Konter *" />
+        <input id="buyerAddr" class="input-field" type="text" placeholder="Alamat / Kecamatan (opsional)" />
+      </div>
+
+      <div style="display:flex; justify-content:space-between; margin-top:12px; font-size:15px; font-weight:800;">
+        <span>Total Pesanan</span>
+        <span id="cartTotalModal" style="color:#dc2626;">Rp 0</span>
+      </div>
+
+      <button class="wa-btn" onclick="checkoutWA()">Kirim Pesanan ke WhatsApp</button>
+      <button class="clear-btn" onclick="clearCart()">Kosongkan Keranjang</button>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = "6285167800217";
+    const PRODUCTS = [{"id":"TG-001","sub":"TEMPERED GLASS","merek":"TEMPERED GLASS","nama":"TG BENING 0.03 NON OVAL","varian":"TEMPERED GLASS","harga":1750},{"id":"TG-002","sub":"TEMPERED GLASS","merek":"CERAMIC","nama":"TG CERAMIC BLUE","varian":"CERAMIC","harga":2500},{"id":"TG-003","sub":"TEMPERED GLASS","merek":"CERAMIC","nama":"TG CERAMIC CLEAR","varian":"CERAMIC","harga":1750},{"id":"TG-004","sub":"TEMPERED GLASS","merek":"CERAMIC","nama":"TG CERAMIC MATTE","varian":"CERAMIC","harga":1750},{"id":"TG-005","sub":"TEMPERED GLASS","merek":"SPY","nama":"TG ESC SPY GLOSSY (KINGKONG)","varian":"SPY","harga":4250},{"id":"TG-006","sub":"TEMPERED GLASS","merek":"ESD","nama":"TG ESD CLEAR (ANTI STATIC)","varian":"ESD","harga":2950},{"id":"TG-007","sub":"TEMPERED GLASS","merek":"ESD","nama":"TG ESD DIAMOND CUT LACE","varian":"ESD","harga":3900},{"id":"TG-008","sub":"TEMPERED GLASS","merek":"ESD","nama":"TG ESD MATTE CERAMIC SPY","varian":"ESD","harga":2550},{"id":"TG-009","sub":"TEMPERED GLASS","merek":"TEMPERED GLASS","nama":"TG FULL 9D","varian":"TEMPERED GLASS","harga":2200},{"id":"FLX-001","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A11X/A5 2020/A9 2020 OG SUPER","varian":"OG Super","harga":6000},{"id":"FLX-002","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A11X/A5 2020/A9 2020","varian":"Standar","harga":5000},{"id":"FLX-003","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A16/A54 4G/A55 4G","varian":"Standar","harga":5000},{"id":"FLX-004","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A1K/REALME C2 OG SUPER","varian":"OG Super","harga":5000},{"id":"FLX-005","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A1K/REALME C2","varian":"Standar","harga":5000},{"id":"FLX-006","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A31 2020/A8 OG SUPER","varian":"OG Super","harga":6000},{"id":"FLX-007","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A31 2020/A8","varian":"Standar","harga":5000},{"id":"FLX-008","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A32/A33 2020/A53 2020 OG SUPER","varian":"OG Super","harga":8000},{"id":"FLX-009","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A32/A33 2020/A53 2020","varian":"Standar","harga":5000},{"id":"FLX-010","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A36/A76/A96 4G/K10 4G/REALME 9I","varian":"Standar","harga":2000},{"id":"FLX-011","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A3S (1803)/A5 OG SUPER","varian":"OG Super","harga":5000},{"id":"FLX-012","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A3S (1803)/A5","varian":"Standar","harga":5000},{"id":"FLX-013","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A57 4G 2022/A57 5G/A77 5G/A77S/REALME NARZO 50 5G/NORD N20SE/N300","varian":"Standar","harga":5000},{"id":"FLX-014","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A5S/A11K/A12 OG SUPER","varian":"OG Super","harga":8000},{"id":"FLX-015","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A5S/A11K/A12","varian":"Standar","harga":5000},{"id":"FLX-016","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A7/AX7","varian":"Standar","harga":5000},{"id":"FLX-017","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A71 2017/CPH1801/2018","varian":"Standar","harga":5000},{"id":"FLX-018","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A74 4G/A95 4G/F19/F19S/RENO 6 LITE","varian":"Standar","harga":5000},{"id":"FLX-019","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A83","varian":"Standar","harga":5000},{"id":"FLX-020","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A93 4G/F17 PRO/RENO 4F","varian":"Standar","harga":5000},{"id":"FLX-021","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A94 5G/RENO 5F","varian":"Standar","harga":5000},{"id":"FLX-022","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO F7/A3","varian":"Standar","harga":5000},{"id":"FLX-023","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO F9/F9 PRO/REALME 2 PRO/U1/A7X OG SUPER","varian":"OG Super","harga":8000},{"id":"FLX-024","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME 2/REALME C1/A3S (1853)","varian":"Standar","harga":5000},{"id":"FLX-025","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME 3/3I/3S","varian":"Standar","harga":5000},{"id":"FLX-026","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME 5 PRO/REALME Q","varian":"Standar","harga":5000},{"id":"FLX-027","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME 5I/6I/C3","varian":"Standar","harga":5000},{"id":"FLX-028","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME C31","varian":"Standar","harga":5000},{"id":"FLX-029","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME C35/NARZO 50A PRIME","varian":"Standar","harga":5000},{"id":"FLX-030","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX HOT 10S/X689/HOT 11/X662/SPARK 7/KF6/7 PRO/KF7/7T/8/KG6/8I/8T/CAMON 18I","varian":"Standar","harga":7000},{"id":"FLX-031","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX HOT 11S/X6812","varian":"Standar","harga":7000},{"id":"FLX-032","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX HOT 9 PLAY/X680/HOT 10 PLAY/X688/X688C/X688B/HOT 11 PLAY","varian":"Standar","harga":6000},{"id":"FLX-033","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX HOT 9 PLAY/X680/HOT 10 PLAY/X688/X688C/X688B/HOT 11 PLAY OG SUPER","varian":"OG Super","harga":9000},{"id":"FLX-034","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX HOT 9/X655/X655C/NOTE 7 LITE/X656","varian":"Standar","harga":7000},{"id":"FLX-035","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX NOTE 11/NOTE 12/X663/NOTE 12I 2022/X677","varian":"Standar","harga":7000},{"id":"FLX-036","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX NOTE 40 4G/X6853/NOTE 40 PRO 4G/X6850/NOTE 40S/X6850B/CAMON 30S/CLA5","varian":"Standar","harga":7000},{"id":"FLX-037","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX NOTE 40 4G/X6853/NOTE 40 PRO 4G/X6850/NOTE 40S/X6850B/CAMON 30S/CLA5 OG SUPER","varian":"OG Super","harga":7000},{"id":"FLX-038","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX SMART 5/X657/X657C 2020/HOT 10 LITE/X657B","varian":"Standar","harga":6000},{"id":"FLX-039","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX SMART 6/X6511/X6511B/SMART 6 HD/X6512/HOT 12I/X665B/20I/X665C/X665E/TECNO POP 5 LTE/BD4/POP 5 PRO/BD4J","varian":"Standar","harga":7000},{"id":"FLX-040","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX SMART 8/SMART 8 HD/X6525 OG SUPER","varian":"OG Super","harga":7000},{"id":"FLX-041","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX SMART 8/SMART 8 HD/X6525","varian":"Standar","harga":7000},{"id":"FLX-042","sub":"FLEXIBLE","merek":"ITEL","nama":"FLEX ON/OFF+VOL ITEL A70/A665L","varian":"Standar","harga":7000},{"id":"FLX-043","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO A15 2020/A15S/A16E/A16K/A35 2021","varian":"Standar","harga":6000},{"id":"FLX-044","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO A17/A17K","varian":"Standar","harga":6000},{"id":"FLX-045","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO A18 4G/A38 4G","varian":"Standar","harga":7000},{"id":"FLX-046","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO A58 4G","varian":"Standar","harga":7000},{"id":"FLX-047","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO A6X 4G/A6X 5G/A6T 4G/A6T 5G/K14X 5G","varian":"Standar","harga":7000},{"id":"FLX-048","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME 10 4G/REALME 11 4G","varian":"Standar","harga":7000},{"id":"FLX-049","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME 7I/C17 2020","varian":"Standar","harga":7000},{"id":"FLX-050","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C11/C12/C15/C25/C25S/NARZO 20/30A/50A","varian":"Standar","harga":7000},{"id":"FLX-051","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C20/C21/C11 2021/NARZO 50I OG SUPER","varian":"OG Super","harga":8000},{"id":"FLX-052","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C21Y/C25Y OG SUPER","varian":"OG Super","harga":8000},{"id":"FLX-053","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C21Y/C25Y","varian":"Standar","harga":6000},{"id":"FLX-054","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C71/NOTE 70/NOTE 80/P4 LITE","varian":"Standar","harga":6000},{"id":"FLX-055","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C85 4G","varian":"Standar","harga":7000},{"id":"FLX-056","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A02S/A025/A025F/A03/A035/A035F OG SUPER","varian":"OG Super","harga":8000},{"id":"FLX-057","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A02S/A025/A025F/A03/A035/A035F","varian":"Standar","harga":6000},{"id":"FLX-058","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A03 CORE/A032/A032F","varian":"Standar","harga":6000},{"id":"FLX-059","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A10/A105F/A10E/A20E/A202F/A40S/A407F/M10/M105/M20/M205/M30/M305/M40/M405","varian":"Standar","harga":7000},{"id":"FLX-060","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A11/A115/M11/M115","varian":"Standar","harga":6000},{"id":"FLX-061","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A20/A30/A30S/A40/A50/A50S/A60","varian":"Standar","harga":6000},{"id":"FLX-062","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A21S/A217","varian":"Standar","harga":7000},{"id":"FLX-063","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A51 2020/A515/A515F/A71 2020/A715","varian":"Standar","harga":7000},{"id":"FLX-064","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG GAL A06 4G/A065F","varian":"Standar","harga":7000},{"id":"FLX-065","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG GAL A07 4G/A075F","varian":"Standar","harga":7000},{"id":"FLX-066","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO V15/S1 (CHINA)","varian":"Standar","harga":7000},{"id":"FLX-067","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO V9/Y85/Z1","varian":"Standar","harga":7000},{"id":"FLX-068","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y03/Y03T/Y18 4G/Y18E 4G/Y18I/Y18S 4G/Y18T 4G/Y28E 5G/Y28S 5G/T3 LITE 5G","varian":"Standar","harga":6000},{"id":"FLX-069","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y11/Y12/Y12I/Y15/Y17 2019/Y3 OG SUPER","varian":"OG Super","harga":8000},{"id":"FLX-070","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y11/Y12/Y12I/Y15/Y17 2019/Y3","varian":"Standar","harga":7000},{"id":"FLX-071","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y12S/Y20 2020/Y20S","varian":"Standar","harga":6000},{"id":"FLX-072","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y15S","varian":"Standar","harga":6000},{"id":"FLX-073","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y16 2022 OG SUPER","varian":"OG Super","harga":9000},{"id":"FLX-074","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y16 2022","varian":"Standar","harga":7000},{"id":"FLX-075","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y19 2019/Y5S/U20","varian":"Standar","harga":7000},{"id":"FLX-076","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y30/Y50","varian":"Standar","harga":7000},{"id":"FLX-077","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y71","varian":"Standar","harga":7000},{"id":"FLX-078","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y81","varian":"Standar","harga":7000},{"id":"FLX-079","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y83","varian":"Standar","harga":7000},{"id":"FLX-080","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y91/Y91C/Y91I/Y93/Y93S/Y95/Y90/Y1S/U10","varian":"Standar","harga":6000},{"id":"FLX-081","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI POCOPHONE M3/ REDMI 9T/9 POWER","varian":"Standar","harga":6000},{"id":"FLX-082","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI POCOPHONE X3/X3 NFC/X3 PRO","varian":"Standar","harga":7000},{"id":"FLX-083","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI 10/REDMI 10 PRIME","varian":"Standar","harga":6000},{"id":"FLX-084","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI 15 4G/15 5G/POCO M7 4G/M7 PLUS 5G","varian":"Standar","harga":7000},{"id":"FLX-085","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI 8/8A/8A PRO","varian":"Standar","harga":6000},{"id":"FLX-086","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI 9/9 PRIME/POCO M2","varian":"Standar","harga":7000},{"id":"FLX-087","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI 9A/9C/10A/10C/10 POWER/POCO C3/C31/C40","varian":"Standar","harga":6000},{"id":"FLX-088","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI NOTE 10 4G/NOTE 10S/POCO M5S","varian":"Standar","harga":6000},{"id":"FLX-089","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI NOTE 8 PRO","varian":"Standar","harga":7000},{"id":"FLX-090","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI NOTE 9 PRO/NOTE 9S/POCO M2 PRO","varian":"Standar","harga":6000},{"id":"FLX-091","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI NOTE 9/REDMI 10X 4G OG SUPER","varian":"OG Super","harga":9000},{"id":"FLX-092","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI NOTE 9/REDMI 10X 4G","varian":"Standar","harga":7000},{"id":"KPD-001","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 9 GREEN","varian":"Green","harga":5000},{"id":"KPD-002","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 9 BLACK","varian":"Black","harga":5000},{"id":"KPD-003","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 8 SILVER","varian":"Silver","harga":5000},{"id":"KPD-004","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 8 BLUE","varian":"Blue","harga":5000},{"id":"KPD-005","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 8 BLACK","varian":"Black","harga":5000},{"id":"KPD-006","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 7/NOTE 7 PRO BLUE","varian":"Blue","harga":5000},{"id":"KPD-007","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 6/NOTE 6 PRO BLACK","varian":"Black","harga":5000},{"id":"KPD-008","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 5/REDMI NOTE 5 PRO BLACK","varian":"Black","harga":5000},{"id":"KPD-009","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 15 5G BLACK","varian":"Black","harga":11000},{"id":"KPD-010","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 14 4G MIDNIGHT BLACK","varian":"Midnight Black","harga":6000},{"id":"KPD-011","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 13 4G BLACK","varian":"Black","harga":6000},{"id":"KPD-012","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI A1/A1 PLUS/A2/A2 PLUS BLACK","varian":"Black","harga":5000},{"id":"KPD-013","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 9A/9C GREEN","varian":"Green","harga":5000},{"id":"KPD-014","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 9A/9C BLACK","varian":"Black","harga":5000},{"id":"KPD-015","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 9 BLUE","varian":"Blue","harga":5000},{"id":"KPD-016","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 9 BLACK","varian":"Black","harga":5000},{"id":"KPD-017","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 8/8A BLUE","varian":"Blue","harga":5000},{"id":"KPD-018","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 8/8A BLACK","varian":"Black","harga":5000},{"id":"KPD-019","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y91/Y91C/Y93/Y95 BLACK","varian":"Black","harga":5000},{"id":"KPD-020","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y81/Y83 BLACK","varian":"Black","harga":5000},{"id":"KPD-021","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y71 GOLD","varian":"Gold","harga":5000},{"id":"KPD-022","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y71 BLACK","varian":"Black","harga":5000},{"id":"KPD-023","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y30/Y50 BLUE","varian":"Blue","harga":5000},{"id":"KPD-024","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y30/Y50 BLACK","varian":"Black","harga":5000},{"id":"KPD-025","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y19 2019 BLACK","varian":"Black","harga":5000},{"id":"KPD-026","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y11/Y12/Y15/Y17 RED","varian":"Red","harga":5000},{"id":"KPD-027","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y11/Y12/Y15/Y17 BLUE","varian":"Blue","harga":5000},{"id":"KPD-028","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y11/Y12/Y15/Y17 BLACK","varian":"Black","harga":5000},{"id":"KPD-029","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y02/Y02T BLACK","varian":"Black","harga":5000},{"id":"KPD-030","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V9/Y85 BLACK","varian":"Black","harga":5000},{"id":"KPD-031","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V23E BLACK","varian":"Black","harga":6000},{"id":"KPD-032","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V20 BLACK","varian":"Black","harga":6000},{"id":"KPD-033","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V19 SILVER","varian":"Silver","harga":6000},{"id":"KPD-034","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V15 SILVER","varian":"Silver","harga":7000},{"id":"KPD-035","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V15 PRO BLUE","varian":"Blue","harga":8000},{"id":"KPD-036","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V15 BLUE","varian":"Blue","harga":8000},{"id":"KPD-037","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG M20/M205 BLACK","varian":"Black","harga":6000},{"id":"KPD-038","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG J730/J7 PRO/J530/J5 PRO/J3 PRO/J330 BLACK","varian":"Black","harga":6000},{"id":"KPD-039","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG GAL S20 FE 4G/G780F SILVER","varian":"Silver","harga":7000},{"id":"KPD-040","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A53 5G/A536E/A73 5G/A736B BLACK","varian":"Black","harga":7000},{"id":"KPD-041","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A52 4G/A525/5G/A526/A52S 5G/A528/A72 4G/A725 VIOLET","varian":"Violet","harga":6000},{"id":"KPD-042","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A52 4G/A525/5G/A526/A52S 5G/A528/A72 4G/A725 SILVER","varian":"Silver","harga":6000},{"id":"KPD-043","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A52 4G/A525/5G/A526/A52S 5G/A528/A72 4G/A725 BLACK","varian":"Black","harga":7000},{"id":"KPD-044","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A51/A515/A515F/A71/A715 SILVER","varian":"Silver","harga":5000},{"id":"KPD-045","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A51/A515/A515F/A71/A715 BLUE","varian":"Blue","harga":6000},{"id":"KPD-046","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A51/A515/A515F/A71/A715 BLACK","varian":"Black","harga":6000},{"id":"KPD-047","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A34 5G/A346E/A54 5G/A546E VIOLET","varian":"Violet","harga":6000},{"id":"KPD-048","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A34 5G/A346E/A54 5G/A546E SILVER","varian":"Silver","harga":6000},{"id":"KPD-049","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A31/A315 SILVER","varian":"Silver","harga":5000},{"id":"KPD-050","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A31/A315 BLACK","varian":"Black","harga":5000},{"id":"KPD-051","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A21S/A217 BLUE","varian":"Blue","harga":5000},{"id":"KPD-052","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A20S/A207/A207F BLUE","varian":"Blue","harga":5000},{"id":"KPD-053","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A20S/A207/A207F BLACK","varian":"Black","harga":5000},{"id":"KPD-054","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A20/A30/A30S/A40/A50/A50S/A70 GREEN","varian":"Green","harga":6000},{"id":"KPD-055","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A20/A30/A30S/A40/A50/A50S/A70 BLUE","varian":"Blue","harga":6000},{"id":"KPD-056","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A11/A115/M11/M115 BLACK","varian":"Black","harga":5000},{"id":"KPD-057","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A10S/A107/A107F RED","varian":"Red","harga":5000},{"id":"KPD-058","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A10S/A107/A107F BLACK","varian":"Black","harga":5000},{"id":"KPD-059","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A10/A105 BLACK","varian":"Black","harga":5000},{"id":"KPD-060","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A05/A055F SILVER","varian":"Silver","harga":5000},{"id":"KPD-061","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A05/A055F BLACK","varian":"Black","harga":5000},{"id":"KPD-062","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A04E/A042/A042F BLACK","varian":"Black","harga":5000},{"id":"KPD-063","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A04/A045/A045F BLACK","varian":"Black","harga":5000},{"id":"KPD-064","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A03 CORE/A032/A032F BLACK","varian":"Black","harga":6000},{"id":"KPD-065","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A02S/A025/A025F/A03/A035 BLUE","varian":"Blue","harga":6000},{"id":"KPD-066","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A02S/A025/A025F/A03/A035 BLACK","varian":"Black","harga":5000},{"id":"KPD-067","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A02/A022/A32 4G/A325/A42 BLUE","varian":"Blue","harga":6000},{"id":"KPD-068","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A01/A015/A015F BLACK","varian":"Black","harga":6000},{"id":"KPD-069","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 7 4G GOLD","varian":"Gold","harga":5000},{"id":"KPD-070","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 7 4G BLACK","varian":"Black","harga":5000},{"id":"KPD-071","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 6 5G BLACK","varian":"Black","harga":5000},{"id":"KPD-072","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 6 5G AURORA","varian":"Aurora","harga":9000},{"id":"KPD-073","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 5F FANTASTIC PURPLE","varian":"Fantastic Purple","harga":5000},{"id":"KPD-074","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 5F BLACK","varian":"Black","harga":5000},{"id":"KPD-075","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 5 4G/5G/RENO 6 4G/REALME GT MASTER SILVER","varian":"Silver","harga":5000},{"id":"KPD-076","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 4F BLACK","varian":"Black","harga":5000},{"id":"KPD-077","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 3 BLACK","varian":"Black","harga":6000},{"id":"KPD-078","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C30 LIGHT BLUE","varian":"Light Blue","harga":5000},{"id":"KPD-079","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C3 RED","varian":"Red","harga":5000},{"id":"KPD-080","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C3 BLUE","varian":"Blue","harga":5000},{"id":"KPD-081","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C21Y/C25Y BLUE","varian":"Blue","harga":5000},{"id":"KPD-082","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C21Y/C25Y BLACK","varian":"Black","harga":5000},{"id":"KPD-083","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C20/C21/C11 2021 BLUE","varian":"Blue","harga":5000},{"id":"KPD-084","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C20/C21/C11 2021 BLACK","varian":"Black","harga":5000},{"id":"KPD-085","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C2 BLUE","varian":"Blue","harga":5000},{"id":"KPD-086","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C2 BLACK","varian":"Black","harga":5000},{"id":"KPD-087","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C11 /C12/C15/C25 GREY","varian":"Grey","harga":5000},{"id":"KPD-088","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C11 /C12/C15/C25 GREEN","varian":"Green","harga":5000},{"id":"KPD-089","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C11 /C12/C15/C25 BLUE","varian":"Blue","harga":5000},{"id":"KPD-090","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C11 /C12/C15/C25 BLACK","varian":"Black","harga":5000},{"id":"KPD-091","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME 5I GREEN","varian":"Green","harga":5000},{"id":"KPD-092","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME 5I BLUE","varian":"Blue","harga":5000},{"id":"KPD-093","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME 5 PRO GREEN","varian":"Green","harga":5000},{"id":"KPD-094","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME 5 PRO BLUE","varian":"Blue","harga":5000},{"id":"KPD-095","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F9 BLACK","varian":"Black","harga":5000},{"id":"KPD-096","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F7 SILVER","varian":"Silver","harga":5000},{"id":"KPD-097","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F7 BLACK","varian":"Black","harga":5000},{"id":"KPD-098","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F5/A73/FIND 5/F5 YOUTH RED","varian":"Red","harga":5000},{"id":"KPD-099","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F5/A73/FIND 5/F5 YOUTH GOLD","varian":"Gold","harga":5000},{"id":"KPD-100","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F11 PRO PURPLE","varian":"Purple","harga":5000},{"id":"KPD-101","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F11 BLACK/MARBLE GREEN","varian":"Black/Marble Green","harga":5000},{"id":"KPD-102","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A95 (CPH2365) SILVER","varian":"Silver","harga":5000},{"id":"KPD-103","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A95 (CPH2365) BLACK","varian":"Black","harga":5000},{"id":"KPD-104","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A83 BLACK","varian":"Black","harga":5000},{"id":"KPD-105","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A78 4G BLACK","varian":"Black","harga":5000},{"id":"KPD-106","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A78 4G AQUA GREEN","varian":"Aqua Green","harga":5000},{"id":"KPD-107","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A74 4G BLUE","varian":"Blue","harga":5000},{"id":"KPD-108","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A74 4G BLACK","varian":"Black","harga":5000},{"id":"KPD-109","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A71 GOLD","varian":"Gold","harga":5000},{"id":"KPD-110","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A71 BLACK","varian":"Black","harga":5000},{"id":"KPD-111","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A59T/F1S GOLD","varian":"Gold","harga":5000},{"id":"KPD-112","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A53 2020 BLUE","varian":"Blue","harga":5000},{"id":"KPD-113","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A53 2020 BLACK","varian":"Black","harga":5000},{"id":"KPD-114","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A5 2020/A9 2020 BLUE","varian":"Blue","harga":5000},{"id":"KPD-115","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A5 2020/A9 2020 BLACK","varian":"Black","harga":5000},{"id":"KPD-116","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A3S 1853/REALME C1 RED","varian":"Red","harga":5000},{"id":"KPD-117","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A3S 1853/REALME C1 BLUE","varian":"Blue","harga":5000},{"id":"KPD-118","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A3S 1853/REALME C1 BLACK","varian":"Black","harga":5000},{"id":"KPD-119","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A3S 1803 BLUE","varian":"Blue","harga":5000},{"id":"KPD-120","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A3S 1803 BLACK","varian":"Black","harga":5000},{"id":"KPD-121","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A39/A57 BLACK","varian":"Black","harga":5000},{"id":"KPD-122","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A31 2020 WHITE","varian":"White","harga":5000},{"id":"KPD-123","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A31 2020 BLACK","varian":"Black","harga":5000},{"id":"KPD-124","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A1K RED","varian":"Red","harga":5000},{"id":"KPD-125","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A1K BLACK","varian":"Black","harga":5000},{"id":"KPD-126","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A15/A15S SILVER","varian":"Silver","harga":5000},{"id":"KPD-127","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A15/A15S BLUE","varian":"Blue","harga":5000},{"id":"KPD-128","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A15/A15S BLACK","varian":"Black","harga":5000},{"id":"KPD-129","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A12/A5S/A7 SILVER","varian":"Silver","harga":5000},{"id":"KPD-130","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A12/A5S/A7 RED","varian":"Red","harga":5000},{"id":"KPD-131","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A12/A5S/A7 BLUE","varian":"Blue","harga":5000},{"id":"KPD-132","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A12/A5S/A7 BLACK","varian":"Black","harga":5000},{"id":"KPD-133","sub":"KEYPAD","merek":"ITEL","nama":"KEYPAD ON/OFF+VOL ITEL S25 ULTRA/S686LN SILVER","varian":"Silver","harga":8000},{"id":"KPD-134","sub":"KEYPAD","merek":"IPHONE","nama":"KEYPAD ON/OFF+VOL IPHONE XR BLACK","varian":"Black","harga":16000},{"id":"KPD-135","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 7/X6515 LIGHT GREEN","varian":"Light Green","harga":5000},{"id":"KPD-136","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 7/X6515 BLACK","varian":"Black","harga":6000},{"id":"KPD-137","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6/X6511 GREEN","varian":"Green","harga":6000},{"id":"KPD-138","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6/X6511 BLUE","varian":"Blue","harga":5000},{"id":"KPD-139","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6/X6511 BLACK","varian":"Black","harga":5000},{"id":"KPD-140","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6 HD/X6512 BLUE","varian":"Blue","harga":6000},{"id":"KPD-141","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6 HD/X6512 BLACK","varian":"Black","harga":6000},{"id":"KPD-142","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6 HD/X6512 AQUA SKY","varian":"Aqua Sky","harga":6000},{"id":"KPD-143","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 5/X657 GREEN","varian":"Green","harga":6000},{"id":"KPD-144","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 5/X657 BLACK","varian":"Black","harga":5000},{"id":"KPD-145","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 4/4C/X653/X653C BLACK","varian":"Black","harga":5000},{"id":"KPD-146","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX NOTE 40S/X6850B BLACK","varian":"Black","harga":8000},{"id":"KPD-147","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX NOTE 40 PRO/X6850 GOLD","varian":"Gold","harga":8000},{"id":"KPD-148","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 9 PLAY/X680 PURPLE","varian":"Purple","harga":5000},{"id":"KPD-149","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 9 PLAY/X680 GREEN","varian":"Green","harga":5000},{"id":"KPD-150","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 9 PLAY/X680 BLUE","varian":"Blue","harga":6000},{"id":"KPD-151","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 9 PLAY/X680 BLACK","varian":"Black","harga":5000},{"id":"KPD-152","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 8/X650 BLACK","varian":"Black","harga":6000},{"id":"KPD-153","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 50 PRO PLUS/X6880 SILVER","varian":"Silver","harga":8000},{"id":"KPD-154","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 50 PRO 4G/X6881 BLACK","varian":"Black","harga":9000},{"id":"KPD-155","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 12I/X6653 GREEN","varian":"Green","harga":5000},{"id":"KPD-156","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 12I/X6653 GOLD","varian":"Gold","harga":5000},{"id":"KPD-157","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 12I/X6653 BLUE","varian":"Blue","harga":5000},{"id":"KPD-158","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 11S/X6812 GREEN","varian":"Green","harga":5000},{"id":"KPD-159","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 11S/X6812 BLACK","varian":"Black","harga":6000},{"id":"KPD-160","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 11/X662 BLACK","varian":"Black","harga":5000},{"id":"KPD-161","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10S/X689/X689C BLUE","varian":"Blue","harga":5000},{"id":"KPD-162","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10S/X689/X689C BLACK","varian":"Black","harga":5000},{"id":"KPD-163","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10/X682B LIGHT BLUE","varian":"Light Blue","harga":5000},{"id":"KPD-164","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10/X682B BLACK","varian":"Black","harga":5000},{"id":"KPD-165","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10 PLAY/X688C/X688B BLUE","varian":"Blue","harga":5000},{"id":"KPD-166","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10 PLAY/X688C/X688B BLACK","varian":"Black","harga":5000},{"id":"KPD-167","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX GT 20 PRO/X6871 SILVER","varian":"Silver","harga":8000},{"id":"KPD-168","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX GT 20 PRO/X6871 BLACK","varian":"Black","harga":8000},{"id":"LCD-001","sub":"LCD","merek":"Infinix / itel / Tecno","nama":"LCD Infinix X6511 / KG5 / KG6K (Smart 6; X6511; X6511B; X6511E; X6511G; itel A49 (A661LRU); A58 (A661W); A58 Pro (A661WP); S17 (S661W); Spark 8 (KG6K); Spark Go 2022; KG5; KG5H; Pop 5 LTE (BD4/BD4A/BD4I); Pop 5 Pro (BD4J/BD4H))","varian":"Black OG Super","harga":121000},{"id":"LCD-002","sub":"LCD","merek":"Infinix / itel / Tecno / ZTE / Benco","nama":"LCD Infinix X6515 / X6512 / KG5K (Hot 12 Pro (X668/X668C); 12i (X665/X665B); 20i (X665C/X665E); 30i (X669); Smart 6 HD; X6512; 7; 7 HD (X6516); 7 Plus (X6517); itel A05s (A663L); A06 (A669W); A50 (A667L); A50C (A669L); A60/A60S (A662L); A70 (A665L); A90 (A6610L); P38 (P661W); S18 (S663L); P40 (P662L); P55 5G (P661N); S23 (S665L); Vision 3 (S661L/S661LN/S661LP); Vision 5 (S663LC); Tecno Spark Go 2023 (BF7); Spark 8C (KG5K/KG5J/KG5Q); 9 (KG5P); 9T (KH6); 10 (KI5Q); 10C (KI5K); 10 5G (KI8); Pop 6 Pro (BE8); 7 (BF6); 7 Pro (BF7); ZTE A34/A54/A35E; Benco V91)","varian":"Black OG Super","harga":125000},{"id":"LCD-003","sub":"LCD","merek":"Infinix / Tecno / itel / ZTE / vivo / Philips","nama":"LCD Infinix X6525 / BG6M (Smart 8/8 HD/8 Pro (X6525B/X6525D); 8 Plus (X6526); 10 HD (X6525D); Hot 40i (X6528/X6528B); Spark 20 (KJ5/KJ5N/KJ5S); 20C (BG7/BG7N); Tecno Spark Go 2024 (BG6/BG6M/BG6S); Go 2025; Pop 8 (BG6I/BG6H); itel A70S (A666L); P55 (A666L/ LN); P55T (P665L); P55 Plus (P663L/LN); P65C (P666L); RS4 (S666LN); S24 (S667LN); ZTE Blade A75; vivo V60 Smart/V60 Design (Z2350)/V60 Vita; Axon 60 Lite; Philips S6210/S6310/S7710)","varian":"Black OG Super","harga":128000},{"id":"LCD-004","sub":"LCD","merek":"Infinix / Tecno / itel","nama":"LCD Infinix X657 (Smart 5 (X657/X657C 2020); Hot 10 Lite (X657B); Tecno KE5; itel Vision 1 Pro/1 Plus/2S (L6501/L6502); itel P36/P36 Pro/P37; S16)","varian":"Black OG Super","harga":121000},{"id":"LCD-005","sub":"LCD","merek":"Infinix","nama":"LCD Infinix X680 (Hot 9 Play (X680); Smart 4 Plus (X680D))","varian":"Black OG Super","harga":130000},{"id":"LCD-006","sub":"LCD","merek":"Infinix / Tecno","nama":"LCD Infinix X6812 (Hot 11S (X6812); Hot 11S NFC (X6812B); Hot 20S (X6827); Zero 5G (X6815/X6815B); Zero 5G 2023 (X6815C/X6815D); Tecno Spark 8 Pro (KG8))","varian":"Black OG Super","harga":145000},{"id":"LCD-007","sub":"LCD","merek":"Infinix / Tecno","nama":"LCD Infinix X6831 (Hot 30 (X6831); 30 5G (X6832); 40 (X6836); 40 Pro (X6837); Note 30 (X6833B); Note 30 5G (X6711); Note 40X (X6838); Spark 10 Pro (KI7); 20 Pro (KJ6/KJ6S); 20 Pro 5G (KJ8); Pova 5 (LH7N); Pova 5 Pro (LH8N))","varian":"Black OG Super","harga":140000},{"id":"LCD-008","sub":"LCD","merek":"Infinix / itel / Tecno","nama":"LCD Infinix X688 (Hot 10 Play; Hot 11 Play (X688/X688C/X688B); itel Vision 2 Plus/P37 Pro; Tecno Pova Neo (LE6); Spark 7 (KF7))","varian":"Black OG Super","harga":129000},{"id":"LCD-009","sub":"LCD","merek":"Infinix / Tecno","nama":"LCD Infinix X689 (Hot 10S/Hot 10S NFC (X689B/X689D/X689F); Hot 10T (X689C); Smart 6 Plus (X6823/X6823C); Tecno Spark 7P (KF7J); Vision 3 Plus (P682L); P38 Pro)","varian":"Black OG Super","harga":134000},{"id":"LCD-010","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO A11x (A11; A5 2020; A9 2020; A31 2019/2020; A8; realme C3/C3i/5/5i/5s/6i; Narzo 10A/20A) [6.5 inci]","varian":"Black OG Super","harga":119000},{"id":"LCD-011","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO A1K (realme C2) [6 inci]","varian":"Black OG Super","harga":122000},{"id":"LCD-012","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO A3S (A5; AX5; realme 2; realme C1) [6.2 inci]","varian":"Black OG Super","harga":123000},{"id":"LCD-013","sub":"LCD","merek":"OPPO / realme / OnePlus","nama":"LCD OPPO A53 / A54 / A76 / A36 / 8i (A32; A33 2020; A36; A53 2020; A53s 4G; A54 4G; A55 4G; A76; A94 4G; A96; realme 7i/8i/9i/9 5G/9 Pro 5G/C17/V25/Q3s/Q3t/Q5; Narzo 50; K9s/K10/V11s; OnePlus N100/Nord CE2 Lite 5G)","varian":"Black OG Super","harga":137000},{"id":"LCD-014","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO A57 / C11 / A15 / A16 / C35 (A15s; A16e/A16k/A16s; A17/A17k; A18 4G; A38 4G; A54s; A55 5G; A56 5G; A57s; A58 5G/A58x 5G; A77s; A78 5G; realme C15 Qualcomm/C12/C15/C25/C25s; Narzo 20/30A/50A/50A Prime)","varian":"Black OG Super","harga":124000},{"id":"LCD-015","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO A5S (A7; A12; realme 3/3i; A11K 2020 (CPH2083/CPH2071)) [6.2 inci]","varian":"Black OG Super","harga":121000},{"id":"LCD-016","sub":"LCD","merek":"OPPO / realme / OnePlus","nama":"LCD OPPO A60 / C55 / C75 / C67 4G/5G (A1/A1s/A2; A3 4G/5G; A3 Pro 5G; A3x 4G; A3i 5G; A40/A40M; A5 4G/5G; A5x 4G; A5 Pro 4G/5G; A5i 4G; A5i Pro 4G/5G; A58 4G; A60/A60 5G; A79 5G; A80 5G; A98; F23 5G; K11x 5G/K12x 5G/K13x; realme 11 5G/11x 5G/12 5G/12x 5G/13 5G/14x 5G/C63 5G/C65 4G/5G/C67 4G/5G/C75/C75x/P3x/V50/V60/V60 Pro/V60s; Narzo 60x 5G; N55 5G/N65 5G/70x 5G/80x 5G/80 Lite 5G; OnePlus Nord CE3 Lite 5G/N30 5G/N30 SE 5G)","varian":"Black OG Super","harga":139000},{"id":"LCD-017","sub":"LCD","merek":"OPPO / realme / OnePlus","nama":"LCD OPPO A92 / A52 / A72 / A74 5G / A93 5G (A52 4G; A53 5G; A54 5G; A72 4G/5G; A73 5G; A74 5G; A92 4G; A93 5G; K7x; realme 7 5G/V5/Q2/Q3; Narzo 30 Pro; OnePlus Nord N200)","varian":"Black OG Super","harga":138000},{"id":"LCD-018","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO C11 / A16 / A53s 5G (A15/A15s; A16e/A16k/A16s; A35; A54s; A55 5G; A56 5G; realme C15 Qualcomm/C12/C15/C25/C25s; Narzo 20/30A/50A; Q2i 5G; V3 5G) [6.5 inci]","varian":"Black OG Super","harga":121000},{"id":"LCD-019","sub":"LCD","merek":"OPPO","nama":"LCD OPPO F7 (A3)","varian":"Black OG Super","harga":128000},{"id":"LCD-020","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO F9 (F9 Pro; realme 2 Pro; U1)","varian":"Black OG Super","harga":123000},{"id":"LCD-021","sub":"LCD","merek":"OPPO / realme / Nokia","nama":"LCD realme C53 (C51; C51s; C53; Nokia N53; Note 50)","varian":"Black OG Super","harga":126000},{"id":"LCD-022","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO Reno 4SE (A74 4G; A94 4G/5G; A95 4G; F19s; F19 Pro; Reno 4SE/5F/5Z; 7Z 5G; 8Z 5G; realme 7 Pro/8/8 Pro/X7)","varian":"Black OG Super","harga":131000},{"id":"LCD-023","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO A78 4G / Reno 7 / Reno 8 (A78 4G; Reno 7 4G (CPH2363)/5G; Reno 8 4G/5G; Reno 8T 4G; realme 9 4G; realme 9 Pro Plus; realme 10 4G; realme 11 4G)","varian":"Black OG Super","harga":144000},{"id":"LCD-024","sub":"LCD","merek":"realme","nama":"LCD realme C20 (C20; C21; C11 2021; Narzo 50i) [6.5 inci]","varian":"Black OG Super","harga":124000},{"id":"LCD-025","sub":"LCD","merek":"realme","nama":"LCD realme C30 (C30; C30s; C33; C33 2023; Narzo 50i Prime)","varian":"Black OG Super","harga":128000},{"id":"LCD-026","sub":"LCD","merek":"realme","nama":"LCD realme C63 4G (C63 4G (RMX3939); N63; C61; N61; Note 60; Note 60x)","varian":"Black OG Super","harga":126000},{"id":"LCD-027","sub":"LCD","merek":"realme","nama":"LCD realme Note 70 (Note 70; Note 70T; Note 80; Narzo Note 80 Lite 4G)","varian":"Black OG Super","harga":147000},{"id":"LCD-028","sub":"LCD","merek":"realme","nama":"LCD realme C21Y / C25Y (C21Y; C25Y)","varian":"Black OG Super","harga":123000},{"id":"LCD-029","sub":"LCD","merek":"realme","nama":"LCD realme C31 (C31) [6.5 inci]","varian":"Black OG Super","harga":129000},{"id":"LCD-030","sub":"LCD","merek":"Samsung","nama":"LCD Samsung A02 / A04s (A02 (A022F); A04s (A047F); A12 (A125F/A127F); A13 5G (A136B); A32 5G (A326B); M02 (M022F); M12 (M127F); M13 (M136B); M32 5G (M326B); F12 (F127))","varian":"Black OG Super","harga":123000},{"id":"LCD-031","sub":"LCD","merek":"Samsung","nama":"LCD Samsung Galaxy A02s (A02s (A025F); A03 (A035F); A03s (A037F); A04e (A042F); M02s (M025F); M04 (M045F); F02s (E025); F04 (E045F))","varian":"Black OG Super","harga":123000},{"id":"LCD-032","sub":"LCD","merek":"Samsung","nama":"LCD Samsung Galaxy A05 (A05 (A055F))","varian":"Black OG Super","harga":127000},{"id":"LCD-033","sub":"LCD","merek":"Samsung","nama":"LCD Samsung Galaxy A06 4G (A06 4G (A065F))","varian":"Black OG Super","harga":131000},{"id":"LCD-034","sub":"LCD","merek":"Samsung","nama":"LCD Samsung Galaxy A07 4G (A07 4G (A075F); F07; E075F; M07 (M075F))","varian":"Black OG Super","harga":154000},{"id":"LCD-035","sub":"LCD","merek":"Samsung","nama":"LCD Samsung Galaxy A10s (A10s (A107/A107F)) [6.2 inci]","varian":"Black OG Super","harga":122000},{"id":"LCD-036","sub":"LCD","merek":"Samsung","nama":"LCD Samsung Galaxy A15 (A15 4G (A155F); A15 5G (A156E); M15 5G (M156B))","varian":"Black OG Super","harga":150000},{"id":"LCD-037","sub":"LCD","merek":"Samsung","nama":"LCD Samsung Galaxy A22 4G / A32 4G (A22 4G (A225F); A32 4G (A325F); M22 4G (M225F); M32 4G (M325F))","varian":"Black OG Super","harga":147000},{"id":"LCD-038","sub":"LCD","merek":"Samsung","nama":"LCD Samsung Galaxy A23 / A13 / M33 (A23 4G (A235F); A23 5G (A236B); M23 5G (M236B); M33 5G (M336B); F23; A13 4G (A135F))","varian":"Black OG Super","harga":133000},{"id":"LCD-039","sub":"LCD","merek":"vivo","nama":"LCD vivo V20 / V20SE (V20; V20 2021; V20 SE; V21 4G; V21e 4G/5G; V23e 4G/5G; Y73s 5G; Y75; Y71t; X50e; S7e 5G; S10e; S6; T1 4G; G1)","varian":"Black OG Super","harga":150000},{"id":"LCD-040","sub":"LCD","merek":"vivo","nama":"LCD vivo Y02 (Y02t; Y02a; Y11 2023)","varian":"Black OG Super","harga":123000},{"id":"LCD-041","sub":"LCD","merek":"vivo","nama":"LCD vivo Y03 (Y03; Y03t; Y18; Y18i; Y18e; Y18s; Y28s 5G; Y28e 5G; T3 Lite 5G; Z9 Lite 5G)","varian":"Black OG Super","harga":123000},{"id":"LCD-042","sub":"LCD","merek":"vivo","nama":"LCD vivo Y04 / Y05 (Y04; Y04s; Y05 4G; Y05e; Y11 5G; Y11d; Y19 5G; Y19s 5G; Y19s GT 5G; Y19e; Y21 5G; Y29s 5G; Y29t 5G; Y50 5G; T4 Lite 5G; Z10 Lite 5G)","varian":"Black OG Super","harga":142000},{"id":"LCD-043","sub":"LCD","merek":"vivo","nama":"LCD vivo Y19 (Y19; Y5s; U20; U3; Z5i)","varian":"Black OG Super","harga":125000},{"id":"LCD-044","sub":"LCD","merek":"vivo","nama":"LCD vivo Y20 / Y21 / Y22 / Y33s / Y35 / Y52s (Y01; Y01a; Y02s; Y12a; Y12s; Y15a; Y15c; Y15s; Y16; Y17s; Y20a; Y20i; Y20s; Y20t; Y21a; Y21s; Y21t; Y22s; Y51; Y51a; Y53s 5G; Y56 5G; Y72 5G; Y75 5G; Y76; T1 5G)","varian":"Black OG Super","harga":124000},{"id":"LCD-045","sub":"LCD","merek":"vivo","nama":"LCD vivo Y3 (Y17; Y3; Y12; Y15; Y12i; Y11)","varian":"Black OG Super","harga":124000},{"id":"LCD-046","sub":"LCD","merek":"vivo","nama":"LCD vivo Y7s (S1; S1 Pro; Y7s; Y9s; Z5; iQOO Neo)","varian":"Black OG Super","harga":155000},{"id":"LCD-047","sub":"LCD","merek":"vivo","nama":"LCD vivo Y83 (Y83; Y83s; Y83 Pro; Y81; Y81i; 1802; 1808) [6.2 inci]","varian":"Black OG Super","harga":120000},{"id":"LCD-048","sub":"LCD","merek":"vivo","nama":"LCD vivo Y93 (Y90; Y91; Y91C; Y91i; Y93; Y93s; Y95; Y1s; U1) [6.2 inci]","varian":"Black OG Super","harga":120000},{"id":"LCD-049","sub":"LCD","merek":"vivo","nama":"LCD vivo V15 (V15; 1819)","varian":"Black OG Super","harga":132000},{"id":"LCD-050","sub":"LCD","merek":"vivo","nama":"LCD vivo Y27 (Y27 4G/5G; Y27s; Y35 Plus; Y36 India)","varian":"Black OG Super","harga":138000},{"id":"LCD-051","sub":"LCD","merek":"vivo","nama":"LCD vivo Y30 / Y30i / Y50 (Y30; Y30i; Y50)","varian":"Black OG Super","harga":134000},{"id":"LCD-052","sub":"LCD","merek":"vivo","nama":"LCD vivo Y36 / Y77 / Y78 (Y36 4G/5G; Y77T; Y78; Y78T; Z7x; Z7; Z8)","varian":"Black OG Super","harga":147000},{"id":"LCD-053","sub":"LCD","merek":"Xiaomi / Redmi / POCO","nama":"LCD Redmi 9 Power (Redmi 9T; Redmi 9 Power; Note 9 4G; POCO M3)","varian":"Black OG Super","harga":125000},{"id":"LCD-054","sub":"LCD","merek":"Xiaomi / Redmi / POCO","nama":"LCD Redmi 9 Prime (Redmi 9; Redmi 9 Prime; POCO M2; HM9)","varian":"Black OG Super","harga":126000},{"id":"LCD-055","sub":"LCD","merek":"Xiaomi / Redmi / POCO","nama":"LCD Redmi 9A (Redmi 9C; Redmi 10A; POCO C3; POCO C31)","varian":"Black OG Super","harga":121000},{"id":"LCD-056","sub":"LCD","merek":"Xiaomi / Redmi / POCO","nama":"LCD Redmi 13C (Redmi 13C 4G/5G; 13R; POCO C65; M6 5G)","varian":"Black OG Super","harga":132000},{"id":"LCD-057","sub":"LCD","merek":"Xiaomi / Redmi / POCO","nama":"LCD Redmi A1 / A2 (A1; A1 Plus; A2; A2 Plus; POCO C50; C51) [6.52 inci]","varian":"Black OG Super","harga":126000},{"id":"LCD-058","sub":"LCD","merek":"Xiaomi / Redmi / POCO","nama":"LCD Redmi A5 (A5 4G; POCO C71)","varian":"Black OG Super","harga":135000},{"id":"LCD-059","sub":"LCD","merek":"Xiaomi / Redmi","nama":"LCD Redmi 10 / Note 11 (Redmi 10; 10 2022; 10 Prime; 10 Prime 2022; Note 11 4G)","varian":"Black OG Super","harga":144000},{"id":"LCD-060","sub":"LCD","merek":"Xiaomi / Redmi / POCO","nama":"LCD Redmi 12 / Redmi 13 (Redmi 12 4G/5G; Redmi 13 4G/5G; Redmi 13X; Note 12R; Note 13R; POCO M6 4G; M6 Pro 5G; M6 Plus 5G)","varian":"Black OG Super","harga":145000},{"id":"LCD-061","sub":"LCD","merek":"Infinix / itel / Tecno / ZTE","nama":"LCD Infinix X6515 (Smart 7; X6515; 7 HD (X6516); 7 Plus (X6517); Hot 30i (X669); itel A60/A60S (A662L); A70 (A665L); A90 (A6610L); P40 (P662L); P55 5G (P661N); S23 (S665L); Tecno Spark Go 2023 (BF7); 10 (KI5Q); 10 5G (KI8); 10C (KI5K); ZTE Blade A54)","varian":"Black S.STAR","harga":161000},{"id":"LCD-062","sub":"LCD","merek":"Apple","nama":"LCD iPhone 11 (iPhone 11)","varian":"Black S.STAR Move IC","harga":209000},{"id":"LCD-063","sub":"LCD","merek":"Apple","nama":"LCD iPhone 11 Pro (iPhone 11 Pro)","varian":"Black S.STAR Move IC","harga":227000},{"id":"LCD-064","sub":"LCD","merek":"Apple","nama":"LCD iPhone 11 Pro Max (iPhone 11 Pro Max)","varian":"Black S.STAR Move IC","harga":251000},{"id":"LCD-065","sub":"LCD","merek":"Apple","nama":"LCD iPhone X / 10 (iPhone X / 10)","varian":"Black S.STAR","harga":209000},{"id":"LCD-066","sub":"LCD","merek":"Apple","nama":"LCD iPhone XR (iPhone XR)","varian":"Black S.STAR","harga":209000},{"id":"LCD-067","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO A11x (A11; A5 2020; A9 2020; A31 2019/2020; A8; realme C3/C3i/5/5i/5s/6i; Narzo 10A/20A)","varian":"Black S.STAR","harga":150000},{"id":"LCD-068","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO A53 / A54 (A32; A33 2020; A53 2020; A53s; A54 4G; A55 4G; realme 7i/C17/A11s)","varian":"Black S.STAR","harga":161000},{"id":"LCD-069","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO A57 / C11 / A15 / A16 / C35 (A15s; A16e/A16k/A16s; A17/A17k; A18 4G; A38 4G; A54s; A55 5G; A56 5G; A57s; A58 5G/A58x 5G; A77s; A78 5G; realme C15 Qualcomm/C12/C15/C25/C25s; Narzo 20/30A/50A/50A Prime)","varian":"Black S.STAR","harga":150000},{"id":"LCD-070","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO C11 / A16 / A53s 5G (A15/A15s; A16e/A16k/A16s; A35; A54s; A55s 5G; A56 5G; realme C15 Qualcomm/C12/C15/C25/C25s; Narzo 20/30A/50A; Q2i 5G)","varian":"Black S.STAR","harga":147000},{"id":"LCD-071","sub":"LCD","merek":"OPPO / realme / Nokia","nama":"LCD realme C53 (C51; C51s; C53; Nokia N53; Note 50)","varian":"Black S.STAR","harga":168000},{"id":"LCD-072","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO Reno 4SE (A74 4G; A94 4G/5G; A95 4G/5G; F19/F19s/F19 Pro/F19 Pro Plus/F21s Pro; Reno 4SE 4G/5G; Reno 5 Lite/5F/5Z; Reno 6Z 5G/6 Lite; Reno 7Z 5G/8Z 5G; realme 7 Pro/8/8 Pro/X7)","varian":"Black S.STAR","harga":154000},{"id":"LCD-073","sub":"LCD","merek":"OPPO / realme","nama":"LCD OPPO Reno 5 (Reno 5 4G/5G; Reno 6 4G/5G; Reno 7 5G China; K9 5G/K9 Pro 5G; Find X3 Lite; realme GT 5G/GT Neo/GT Neo 2T/GT Master/Q3 Pro)","varian":"Black S.STAR","harga":171000},{"id":"LCD-074","sub":"LCD","merek":"OPPO","nama":"LCD OPPO F11 Pro (F11 Pro)","varian":"Black S.STAR","harga":179000},{"id":"LCD-075","sub":"LCD","merek":"Samsung","nama":"LCD Samsung Galaxy A02s (A02s (A025F); A03 (A035F); A03s (A037F); A04e (A042F); M02s (M025F); M04 (M045F); F02s (E025); F04 (E045F))","varian":"Black S.STAR","harga":150000},{"id":"LCD-076","sub":"LCD","merek":"Samsung","nama":"LCD Samsung Galaxy A23 4G / M33 5G (A23 4G (A235F); A23 5G (A236B); A13 4G (A135F/A137F); M13 4G (M135F); M23 5G (M236B); M33 5G (M336B); F13 (E135F); F23 (E236B))","varian":"Black S.STAR","harga":159000},{"id":"LCD-077","sub":"LCD","merek":"vivo","nama":"LCD vivo Y02 (Y02t; Y02a; Y11 2023)","varian":"Black S.STAR","harga":164000},{"id":"LCD-078","sub":"LCD","merek":"vivo","nama":"LCD vivo Y03 (Y03; Y03t; Y18; Y18i; Y18e; Y18s; Y28s 5G; T3 Lite 5G)","varian":"Black S.STAR","harga":156000},{"id":"LCD-079","sub":"LCD","merek":"vivo","nama":"LCD vivo Y04 / Y05 (Y04; Y04s; Y05 4G; Y05e; Y11 5G; Y11d; Y19 5G; Y19s 5G; Y19s GT 5G; Y19e; Y29s 5G; Y29t 5G; Y50 5G; T4 Lite 5G; Z10 Lite 5G)","varian":"Black S.STAR","harga":161000},{"id":"LCD-080","sub":"LCD","merek":"vivo","nama":"LCD vivo Y20 / Y21 / Y22 / Y33s (Y01; Y01a; Y02s; Y11s; Y12a/Y12c/Y12s; Y15a/Y15c/Y15s; Y16; Y17s; Y20a/Y20c/Y20g/Y20i/Y20s/Y20t; Y21a/Y21e/Y21s/Y21t; Y22s; Y28 5G; Y3s; Y55 5G; Y56; Y75 5G; Y77; T1 5G)","varian":"Black S.STAR","harga":135000},{"id":"LCD-081","sub":"LCD","merek":"vivo","nama":"LCD vivo Y20 / Y21 / Y22 / Y33s / Y35 / Y52s (Y01/Y01a/Y02s; Y12a/Y12s; Y15a/Y15c/Y15s; Y16; Y17s; Y20a/Y20i/Y20s/Y20t; Y21a/Y21s/Y21t; Y22s; Y33t; Y51/Y51a; Y53s 5G; Y56 5G; Y72 5G; Y75 5G; Y76; T1 5G)","varian":"Black S.STAR","harga":153000},{"id":"LCD-082","sub":"LCD","merek":"vivo","nama":"LCD vivo Y33s / Y35 / Y52s (Y21t; Y31/Y31s 5G; Y33s/Y33t; Y35/Y35 5G; Y51/Y51a; Y52 5G; Y53s 5G; Y55 5G/Y55s; Y56 5G; Y72 5G; Y74s; Y75 5G; Y76/Y76s; Y77 5G; T1 5G/T1x/T2x 5G; U3/U3x 5G; Z3/Z5x 5G)","varian":"Black S.STAR","harga":149000},{"id":"LCD-083","sub":"LCD","merek":"vivo","nama":"LCD vivo Y38 5G / Y29 / Y58 5G (Y19s/Y19s Pro; Y21d; Y28 4G; Y29 4G/5G; Y38 5G; Y39 5G; Y37 Pro; Y58 5G; Y59 5G; Y200i/Y200t; Y300i; T3x 5G/T4x 5G; Z10x 5G; iQOO Z9x 5G)","varian":"Black S.STAR","harga":154000},{"id":"LCD-084","sub":"LCD","merek":"Xiaomi / Redmi / POCO","nama":"LCD Redmi 9 (Redmi 9 Prime; POCO M2)","varian":"Black S.STAR","harga":157000},{"id":"LCD-085","sub":"LCD","merek":"Xiaomi / Redmi / POCO","nama":"LCD Redmi A7 Pro 4G (Redmi 15A; A7 Pro 4G/5G; POCO C81/C81 Pro/C85X)","varian":"Black S.STAR","harga":190000}];
+
+    let activeCat = "ALL";
+    let cart = [];
+
+    function rupiah(n) {
+      return "Rp " + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const okCat = (activeCat === "ALL") || (p.sub === activeCat);
+        const hay = (p.id + " " + p.sub + " " + p.merek + " " + p.nama + " " + p.varian).toLowerCase();
+        const okQ = !q || hay.indexOf(q) !== -1;
+        return okCat && okQ;
+      });
+
+      document.getElementById("countInfo").textContent = "Menampilkan " + filtered.length + " dari " + PRODUCTS.length + " produk";
+
+      const grid = document.getElementById("productGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:#64748b;">Produk tidak ditemukan. Coba ketik tipe HP lain seperti <b>Y20</b>, <b>A12</b>, atau <b>Note 8</b>.</div>';
+        return;
+      }
+
+      const shown = filtered.slice(0, 120);
+      grid.innerHTML = shown.map(p => `
+        <div class="card">
+          <div>
+            <div class="thumb">
+              <span>${escapeHtml(p.sub)}</span>
+              <small style="font-weight:600; color:#64748b; margin-top:2px;">${escapeHtml(p.id)}</small>
+            </div>
+            <span class="sub-tag">${escapeHtml(p.sub)}</span>
+            <div class="prod-name">${escapeHtml(p.nama)}</div>
+            <div class="prod-meta">${escapeHtml(p.merek)} • ${escapeHtml(p.varian)}</div>
+          </div>
+          <div>
+            <div class="price">${rupiah(p.harga)}</div>
+            <button class="add-btn" data-id="${escapeHtml(p.id)}" onclick="addToCart(this.getAttribute('data-id'))">+ Tambah</button>
+          </div>
+        </div>
+      `).join("") + (filtered.length > 120 ? '<div style="grid-column:1/-1; text-align:center; font-size:12px; color:#64748b; padding:8px;">Menampilkan 120 hasil teratas. Ketik kata kunci agar lebih spesifik.</div>' : "");
+    }
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(x => x.id === id);
+      if (!prod) return;
+      const found = cart.find(x => x.id === id);
+      if (found) {
+        found.qty += 1;
+      } else {
+        cart.push({ id: prod.id, nama: prod.nama, varian: prod.varian, harga: prod.harga, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+      const totalRp = cart.reduce((s, x) => s + x.qty * x.harga, 0);
+
+      document.getElementById("cartQty").textContent = totalQty;
+      document.getElementById("cartTotalBar").textContent = rupiah(totalRp);
+      document.getElementById("cartTotalModal").textContent = rupiah(totalRp);
+
+      const box = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        box.innerHTML = '<div style="text-align:center; color:#64748b; padding:20px; font-size:13px;">Keranjang masih kosong.</div>';
+        return;
+      }
+
+      box.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div style="flex:1;">
+            <div style="font-size:12px; font-weight:700;">${escapeHtml(item.nama)}</div>
+            <div style="font-size:11px; color:#64748b;">${rupiah(item.harga)} x ${item.qty} = <b>${rupiah(item.harga * item.qty)}</b></div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" data-id="${escapeHtml(item.id)}" onclick="changeQty(this.getAttribute('data-id'), -1)">-</button>
+            <span style="font-size:12px; font-weight:800; min-width:18px; text-align:center;">${item.qty}</span>
+            <button class="qty-btn" data-id="${escapeHtml(item.id)}" onclick="changeQty(this.getAttribute('data-id'), 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      updateCartUI();
+      document.getElementById("cartModal").style.display = "block";
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").style.display = "none";
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+    }
+
+    function checkoutWA() {
+      if (cart.length === 0) {
+        alert("Pilih minimal 1 barang terlebih dahulu.");
+        return;
+      }
+      const name = (document.getElementById("buyerName").value || "").trim();
+      const addr = (document.getElementById("buyerAddr").value || "").trim();
+      if (!name) {
+        alert("Silakan isi Nama Pembeli / Nama Konter terlebih dahulu.");
+        document.getElementById("buyerName").focus();
+        return;
+      }
+
+      const lines = cart.map((item, i) =>
+        (i + 1) + ". [" + item.id + "] " + item.nama + " (" + item.varian + ") x" + item.qty + " = " + rupiah(item.qty * item.harga)
+      );
+      const totalRp = cart.reduce((s, item) => s + item.qty * item.harga, 0);
+
+      let text = "Halo *DUNIA KONTER*, saya ingin pesan:\n\n";
+      text += "*Nama Pembeli:* " + name + "\n";
+      if (addr) text += "*Alamat:* " + addr + "\n";
+      text += "\n*Daftar Pesanan:*\n" + lines.join("\n");
+      text += "\n\n*Total Pesanan: " + rupiah(totalRp) + "*";
+
+      const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+      window.location.href = url;
+    }
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
