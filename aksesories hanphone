@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DUNIA KONTER - Aplikasi Mobile</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+        integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link href="./webview/css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/bootstrap.bundle.min.js"
+        integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous">
+    </script>
+    <style>
+        .dk-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 10px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .dk-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #e0f2fe;
+            color: #0369a1;
+            text-transform: uppercase;
+        }
+
+        .dk-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.3;
+            margin: 6px 0 4px;
+        }
+
+        .dk-meta {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .dk-price {
+            font-size: 13px;
+            font-weight: 800;
+            color: #16a34a;
+        }
+    </style>
+</head>
+
+<body class="mobile-container">
+    <header class="sticky-top bg-primary px-3 z-3" style="position:sticky;top:0;">
+        <div class="d-flex flex-row align-items-center">
+            <div class="flex-grow-1 align-self-center py-3">
+                <img id="MOBILE_LOGO" style="height: 35px" class="img-fluid" src="https://sp41155.serpul.co.id/img/asset/header-white-20261013164340.png" alt="logo" />
+            </div>
+            <a class="d-flex flex-row align-items-center text-decoration-none" href="MOBILE_CHAT">
+                <div class="text-white p-1" style="-webkit-text-fill-color: white">
+                    <p class="m-0" style="font-size: x-small">Chat</p>
+                    <p class="m-0" style="font-size: x-small">Kami</p>
+                </div>
+                <div class="d-flex justify-content-center align-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path fill="white"
+                            d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
+                    </svg>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <div class="container-fluid bg-white p-0 m-0 pb-3">
+        <!-- card saldo-->
+        <div class="position-relative w-100 bg-primary" style="height: 50px">
+            <div class="position-absolute top-100 start-50 translate-middle w-100 p-3">
+                <div class="card border-0 shadow-sm px-3 py-2 card-old-android">
+                    <div class="container p-0 m-0">
+                        <div class="d-flex flex-row">
+                            <div class="flex-grow-1">
+                                <p class="text-secondary p-0 m-0">
+                                    <small>Top Up Saya</small>
+                                </p>
+                                <strong id="MOBILE_BALANCE" class="p-0 m-0"></strong>
+                            </div>
+                            <!-- deposit -->
+                            <a class="d-flex flex-column align-items-center text-decoration-none mr-3"
+                                href="MOBILE_DEPOSIT">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="white"
+                                    class="bg-primary rounded-1 rounded-old-android" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                                </svg>
+                                <p class="text-secondary p-0 m-0"><small>Top Up</small></p>
+                            </a>
+                            <!-- transfer -->
+                            <a class="d-flex flex-column align-items-center text-decoration-none"
+                                href="MOBILE_TRANSFER">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="white"
+                                    class="bg-primary rounded-1 rounded-old-android" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd"
+                                        d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5" />
+                                </svg>
+                                <p class="text-secondary p-0 m-0"><small>Kirim</small></p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Banner, COMPID: BNNR1 -->
+        <div id="carouselExample" class="carousel slide">
+            <div class="carousel-inner" style="margin-top: 2.3rem">
+            </div>
+        </div>
+
+        <!-- main menu -->
+        <div class="d-flex flex-column p-3">
+            <strong class="p-0 m-0">Prabayar</strong>
+            <!-- PRABAYAR, COMPID: PRDKPRBYR1 -->
+            <div class="row row-cols-4 px-2">
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/1">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/pulsa-isi-ulang-20261101202105.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Pulsa Isi Ulang</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/3">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/paket-data-20261101202144.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Paket Data</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/4">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/paket-telpon-20261101202133.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Paket Telpon</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/5">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/paket-sms-20261101202155.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Paket SMS</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/6">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/token-listrik-20261101201430.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Token Listrik</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/7">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/voucher-game-20261101183322.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Voucher Game</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/8">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/uang-digital-20261101205645.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Uang Digital</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/9">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/wifi-id-20261101201923.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Wifi ID</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/10">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/tv-kabel-20261101202006.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">TV Kabel</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/11">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/voucher-digital-20261101202033.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Voucher Digital</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/12">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/masa-aktif-20261101201950.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Masa Aktif</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/27">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/paket-belajar-20261101202222.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Paket Belajar</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/28">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/aktivasi-voucher-20261101202902.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Aktivasi Voucher</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/29">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/unlock-kartu-perdana-20261101202851.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Unlock Kartu Perdana</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/30">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/paket-haji-dan-umrah-20261101201445.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Paket Haji Dan Umrah</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/31">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/ewallet-bebas-nominal-20261101205556.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Ewallet Bebas Nominal</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PRABAYAR/32">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/topup-e-toll-20261025164339.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">TOPUP E-TOLL</p>
+                    </div>
+                </a>
+                <!-- Ikon Katalog Aksesoris & Sparepart HP -->
+                <div class="col p-1 text-center" role="button" onclick="dkBukaOverlay('aksesoris')"
+                    style="cursor:pointer;">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px" src="https://sp41155.serpul.co.id/img/icon/aksesoris-handphone-20261101202551.png" alt="Aksesoris" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">AKSESORIS HANDPHONE</p>
+                    </div>
+                </div>
+                <div class="col p-1 text-center" role="button" onclick="dkBukaOverlay('sparepart')"
+                    style="cursor:pointer;">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px" src="https://sp41155.serpul.co.id/img/icon/belanja-sperpart-handphone-20261101202601.png" onerror="this.src='https://sp41155.serpul.co.id/img/icon/aksesoris-handphone-20261101202551.png'" alt="Sparepart" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">BELANJA SPERPART HANDPHONE</p>
+                    </div>
+                </div>
+            </div>
+
+            <strong class="p-0 pt-4 m-0">Pascabayar</strong>
+            <!-- PASCABAYAR, COMPID: PRDKPSCBYR1 -->
+            <div class="row row-cols-4 px-2">
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PASCABAYAR/1">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/pln-pascabayar-20261101204527.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">PLN Pascabayar</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PASCABAYAR/2">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/PASCA-1.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Pulsa Pascabayar</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PASCABAYAR/3">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/PASCA-2.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">Telkom</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PASCABAYAR/4">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/bpjs-20261101204055.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">BPJS</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PASCABAYAR/5">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/pdam-20261101204541.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">PDAM</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PASCABAYAR/6">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/pgn-20261101203906.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">PGN</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PASCABAYAR/7">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/tv-pascabayar-20261101204018.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">TV Pascabayar</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PASCABAYAR/8">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/pbb-20261101203838.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">PBB</p>
+                    </div>
+                </a>
+                <a class="col p-1 text-decoration-none text-reset" href="MOBILE_PASCABAYAR/9">
+                    <div class="d-flex flex-column align-items-center text-center p-0">
+                        <div class="card border-0 shadow-sm rounded-3 p-2 d-flex justify-content-center align-items-center card-old-android"
+                            style="height: 50px; width: 50px">
+                            <img height="35px" width="35px"
+                                src="https://sp41155.serpul.co.id/img/icon/internet-pascabayar-20261101203851.png"
+                                alt="Card image" />
+                        </div>
+                        <p class="mt-2 m-0 p-0" style="font-size: small">INTERNET PASCABAYAR</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- KATALOG UTAMA DUNIA KONTER -->
+    <section id="dk-katalog-section" class="bg-light px-3 pt-3 pb-5 border-top">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+                <strong class="d-block text-dark" style="font-size: 14px;">DUNIA KONTER • BAGUS AKSESORIS HP</strong>
+                <small class="text-muted">Katalog Aksesoris &amp; Sparepart HP (Order Langsung WA)</small>
+            </div>
+            <button type="button" class="btn btn-sm btn-warning text-dark font-weight-bold" onclick="dkBukaKeranjang()">
+                Keranjang (<span id="dk-cart-count-main">0</span>)
+            </button>
+        </div>
+
+        <!-- Kotak Pencarian Utama -->
+        <input type="text" id="dk-search-main" class="form-control form-control-sm mb-2"
+            placeholder="Cari tipe HP atau barang (cth: Y20, A16, Note 9, LCD, Flexible, Keypad, ESD)..."
+            oninput="dkSetSearch(this.value)" />
+
+        <!-- Filter Kategori Utama -->
+        <div class="d-flex flex-wrap mb-2" style="gap: 6px;">
+            <button type="button" class="btn btn-sm btn-dark dk-cat-btn" data-cat="ALL" onclick="dkSetKategori('ALL')">Semua (354)</button>
+            <button type="button" class="btn btn-sm btn-outline-dark dk-cat-btn" data-cat="TEMPERED GLASS" onclick="dkSetKategori('TEMPERED GLASS')">Anti Gores (9)</button>
+            <button type="button" class="btn btn-sm btn-outline-dark dk-cat-btn" data-cat="LCD" onclick="dkSetKategori('LCD')">LCD (85)</button>
+            <button type="button" class="btn btn-sm btn-outline-dark dk-cat-btn" data-cat="FLEXIBLE" onclick="dkSetKategori('FLEXIBLE')">Flexible (92)</button>
+            <button type="button" class="btn btn-sm btn-outline-dark dk-cat-btn" data-cat="KEYPAD" onclick="dkSetKategori('KEYPAD')">Keypad (168)</button>
+        </div>
+
+        <small id="dk-info-main" class="text-muted d-block mb-2">Memuat produk...</small>
+        <div id="dk-grid-main" class="row"></div>
+    </section>
+
+    <!-- OVERLAY FULLSCREEN SAAT IKON MENU DIKLIK -->
+    <div id="dkKatalogOverlay"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#f8f9fa; z-index:99999; overflow-y:auto;">
+        <div class="bg-primary text-white px-3 py-2 d-flex justify-content-between align-items-center shadow-sm"
+            style="position:sticky; top:0; z-index:10;">
+            <div class="d-flex align-items-center" style="gap:8px;">
+                <button type="button" class="btn btn-sm btn-light font-weight-bold" onclick="dkTutupOverlay()">&larr; Kembali</button>
+                <strong id="dk-overlay-judul" style="font-size:14px;">Katalog Toko</strong>
+            </div>
+            <button type="button" class="btn btn-sm btn-warning text-dark font-weight-bold" onclick="dkBukaKeranjang()">
+                Keranjang (<span id="dk-cart-count-overlay">0</span>)
+            </button>
+        </div>
+
+        <div class="p-3">
+            <input type="text" id="dk-search-overlay" class="form-control form-control-sm mb-2"
+                placeholder="Cari tipe HP atau barang (cth: Y20, A16, Note 9, LCD, ESD)..."
+                oninput="dkSetSearch(this.value)" />
+
+            <div class="d-flex flex-wrap mb-2" style="gap: 6px;">
+                <button type="button" class="btn btn-sm btn-dark dk-cat-btn" data-cat="ALL" onclick="dkSetKategori('ALL')">Semua (354)</button>
+                <button type="button" class="btn btn-sm btn-outline-dark dk-cat-btn" data-cat="TEMPERED GLASS" onclick="dkSetKategori('TEMPERED GLASS')">Anti Gores (9)</button>
+                <button type="button" class="btn btn-sm btn-outline-dark dk-cat-btn" data-cat="LCD" onclick="dkSetKategori('LCD')">LCD (85)</button>
+                <button type="button" class="btn btn-sm btn-outline-dark dk-cat-btn" data-cat="FLEXIBLE" onclick="dkSetKategori('FLEXIBLE')">Flexible (92)</button>
+                <button type="button" class="btn btn-sm btn-outline-dark dk-cat-btn" data-cat="KEYPAD" onclick="dkSetKategori('KEYPAD')">Keypad (168)</button>
+            </div>
+
+            <small id="dk-info-overlay" class="text-muted d-block mb-2"></small>
+            <div id="dk-grid-overlay" class="row"></div>
+        </div>
+    </div>
+
+    <!-- OVERLAY KERANJANG BELANJA & CHECKOUT WHATSAPP -->
+    <div id="dkCartOverlay"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.65); z-index:100000; overflow-y:auto;">
+        <div class="bg-white rounded m-3 p-3 shadow">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                <strong style="font-size:16px;">Keranjang Pesanan</strong>
+                <button type="button" class="btn btn-sm btn-outline-dark" onclick="dkTutupKeranjang()">Tutup &times;</button>
+            </div>
+            <div id="dk-cart-items" class="mb-3" style="max-height: 45vh; overflow-y: auto;"></div>
+
+            <!-- Form Data Pembeli -->
+            <div class="bg-light p-2 rounded border mb-2">
+                <strong class="d-block mb-1" style="font-size: 12px;">Data Pembeli / Konter:</strong>
+                <input type="text" id="dk-buyer-name" class="form-control form-control-sm mb-2" placeholder="Nama Pembeli / Nama Konter *" />
+                <input type="text" id="dk-buyer-address" class="form-control form-control-sm mb-2" placeholder="Alamat Pengiriman / Kecamatan (opsional)" />
+                <input type="text" id="dk-buyer-note" class="form-control form-control-sm" placeholder="Catatan tipe HP anti gores / request khusus (opsional)" />
+            </div>
+
+            <div class="border-top pt-2">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>Total Pesanan</strong>
+                    <strong id="dk-cart-total" class="text-danger">Rp 0</strong>
+                </div>
+                <div class="d-flex" style="gap: 8px;">
+                    <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" onclick="dkKosongkanKeranjang()">Kosongkan</button>
+                    <button type="button" class="btn btn-success btn-sm flex-fill font-weight-bold" onclick="dkCheckoutWA()">Kirim Pesanan WA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DK_WA_NUMBER = "6285167800217";
+        const DK_STORAGE_KEY = "DK_CART_V1";
+
+        const DK_PRODUCTS = [{"id":"TG-001","cat":"aksesoris","sub":"TEMPERED GLASS","merek":"TEMPERED GLASS","nama":"TG BENING 0.03 NON OVAL","varian":"TEMPERED GLASS","harga_jual":1750},{"id":"TG-002","cat":"aksesoris","sub":"TEMPERED GLASS","merek":"CERAMIC","nama":"TG CERAMIC BLUE","varian":"CERAMIC","harga_jual":2500},{"id":"TG-003","cat":"aksesoris","sub":"TEMPERED GLASS","merek":"CERAMIC","nama":"TG CERAMIC CLEAR","varian":"CERAMIC","harga_jual":1750},{"id":"TG-004","cat":"aksesoris","sub":"TEMPERED GLASS","merek":"CERAMIC","nama":"TG CERAMIC MATTE","varian":"CERAMIC","harga_jual":1750},{"id":"TG-005","cat":"aksesoris","sub":"TEMPERED GLASS","merek":"SPY","nama":"TG ESC SPY GLOSSY (KINGKONG)","varian":"SPY","harga_jual":4250},{"id":"TG-006","cat":"aksesoris","sub":"TEMPERED GLASS","merek":"ESD","nama":"TG ESD CLEAR (ANTI STATIC)","varian":"ESD","harga_jual":2950},{"id":"TG-007","cat":"aksesoris","sub":"TEMPERED GLASS","merek":"ESD","nama":"TG ESD DIAMOND CUT LACE","varian":"ESD","harga_jual":3900},{"id":"TG-008","cat":"aksesoris","sub":"TEMPERED GLASS","merek":"ESD","nama":"TG ESD MATTE CERAMIC SPY","varian":"ESD","harga_jual":2550},{"id":"TG-009","cat":"aksesoris","sub":"TEMPERED GLASS","merek":"TEMPERED GLASS","nama":"TG FULL 9D","varian":"TEMPERED GLASS","harga_jual":2200},{"id":"FLX-001","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A11X/A5 2020/A9 2020 OG SUPER","varian":"OG Super","harga_jual":6000},{"id":"FLX-002","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A11X/A5 2020/A9 2020","varian":"Standar","harga_jual":5000},{"id":"FLX-003","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A16/A54 4G/A55 4G","varian":"Standar","harga_jual":5000},{"id":"FLX-004","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A1K/REALME C2 OG SUPER","varian":"OG Super","harga_jual":5000},{"id":"FLX-005","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A1K/REALME C2","varian":"Standar","harga_jual":5000},{"id":"FLX-006","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A31 2020/A8 OG SUPER","varian":"OG Super","harga_jual":6000},{"id":"FLX-007","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A31 2020/A8","varian":"Standar","harga_jual":5000},{"id":"FLX-008","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A32/A33 2020/A53 2020 OG SUPER","varian":"OG Super","harga_jual":8000},{"id":"FLX-009","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A32/A33 2020/A53 2020","varian":"Standar","harga_jual":5000},{"id":"FLX-010","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A36/A76/A96 4G/K10 4G/REALME 9I","varian":"Standar","harga_jual":2000},{"id":"FLX-011","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A3S (1803)/A5 OG SUPER","varian":"OG Super","harga_jual":5000},{"id":"FLX-012","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A3S (1803)/A5","varian":"Standar","harga_jual":5000},{"id":"FLX-013","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A57 4G 2022/A57 5G/A77 5G/A77S/REALME NARZO 50 5G/NORD N20SE/N300","varian":"Standar","harga_jual":5000},{"id":"FLX-014","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A5S/A11K/A12 OG SUPER","varian":"OG Super","harga_jual":8000},{"id":"FLX-015","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A5S/A11K/A12","varian":"Standar","harga_jual":5000},{"id":"FLX-016","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A7/AX7","varian":"Standar","harga_jual":5000},{"id":"FLX-017","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A71 2017/CPH1801/2018","varian":"Standar","harga_jual":5000},{"id":"FLX-018","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A74 4G/A95 4G/F19/F19S/RENO 6 LITE","varian":"Standar","harga_jual":5000},{"id":"FLX-019","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A83","varian":"Standar","harga_jual":5000},{"id":"FLX-020","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A93 4G/F17 PRO/RENO 4F","varian":"Standar","harga_jual":5000},{"id":"FLX-021","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO A94 5G/RENO 5F","varian":"Standar","harga_jual":5000},{"id":"FLX-022","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO F7/A3","varian":"Standar","harga_jual":5000},{"id":"FLX-023","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO F9/F9 PRO/REALME 2 PRO/U1/A7X OG SUPER","varian":"OG Super","harga_jual":8000},{"id":"FLX-024","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME 2/REALME C1/A3S (1853)","varian":"Standar","harga_jual":5000},{"id":"FLX-025","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME 3/3I/3S","varian":"Standar","harga_jual":5000},{"id":"FLX-026","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME 5 PRO/REALME Q","varian":"Standar","harga_jual":5000},{"id":"FLX-027","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME 5I/6I/C3","varian":"Standar","harga_jual":5000},{"id":"FLX-028","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME C31","varian":"Standar","harga_jual":5000},{"id":"FLX-029","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF OPPO REALME C35/NARZO 50A PRIME","varian":"Standar","harga_jual":5000},{"id":"FLX-030","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX HOT 10S/X689/HOT 11/X662/SPARK 7/KF6/7 PRO/KF7/7T/8/KG6/8I/8T/CAMON 18I","varian":"Standar","harga_jual":7000},{"id":"FLX-031","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX HOT 11S/X6812","varian":"Standar","harga_jual":7000},{"id":"FLX-032","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX HOT 9 PLAY/X680/HOT 10 PLAY/X688/X688C/X688B/HOT 11 PLAY","varian":"Standar","harga_jual":6000},{"id":"FLX-033","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX HOT 9 PLAY/X680/HOT 10 PLAY/X688/X688C/X688B/HOT 11 PLAY OG SUPER","varian":"OG Super","harga_jual":9000},{"id":"FLX-034","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX HOT 9/X655/X655C/NOTE 7 LITE/X656","varian":"Standar","harga_jual":7000},{"id":"FLX-035","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX NOTE 11/NOTE 12/X663/NOTE 12I 2022/X677","varian":"Standar","harga_jual":7000},{"id":"FLX-036","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX NOTE 40 4G/X6853/NOTE 40 PRO 4G/X6850/NOTE 40S/X6850B/CAMON 30S/CLA5","varian":"Standar","harga_jual":7000},{"id":"FLX-037","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX NOTE 40 4G/X6853/NOTE 40 PRO 4G/X6850/NOTE 40S/X6850B/CAMON 30S/CLA5 OG SUPER","varian":"OG Super","harga_jual":7000},{"id":"FLX-038","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX SMART 5/X657/X657C 2020/HOT 10 LITE/X657B","varian":"Standar","harga_jual":6000},{"id":"FLX-039","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX SMART 6/X6511/X6511B/SMART 6 HD/X6512/HOT 12I/X665B/20I/X665C/X665E/TECNO POP 5 LTE/BD4/POP 5 PRO/BD4J","varian":"Standar","harga_jual":7000},{"id":"FLX-040","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX SMART 8/SMART 8 HD/X6525 OG SUPER","varian":"OG Super","harga_jual":7000},{"id":"FLX-041","cat":"sparepart","sub":"FLEXIBLE","merek":"INFINIX / TECNO","nama":"FLEX ON/OFF+VOL INFINIX SMART 8/SMART 8 HD/X6525","varian":"Standar","harga_jual":7000},{"id":"FLX-042","cat":"sparepart","sub":"FLEXIBLE","merek":"ITEL","nama":"FLEX ON/OFF+VOL ITEL A70/A665L","varian":"Standar","harga_jual":7000},{"id":"FLX-043","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO A15 2020/A15S/A16E/A16K/A35 2021","varian":"Standar","harga_jual":6000},{"id":"FLX-044","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO A17/A17K","varian":"Standar","harga_jual":6000},{"id":"FLX-045","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO A18 4G/A38 4G","varian":"Standar","harga_jual":7000},{"id":"FLX-046","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO A58 4G","varian":"Standar","harga_jual":7000},{"id":"FLX-047","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO A6X 4G/A6X 5G/A6T 4G/A6T 5G/K14X 5G","varian":"Standar","harga_jual":7000},{"id":"FLX-048","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME 10 4G/REALME 11 4G","varian":"Standar","harga_jual":7000},{"id":"FLX-049","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME 7I/C17 2020","varian":"Standar","harga_jual":7000},{"id":"FLX-050","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C11/C12/C15/C25/C25S/NARZO 20/30A/50A","varian":"Standar","harga_jual":7000},{"id":"FLX-051","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C20/C21/C11 2021/NARZO 50I OG SUPER","varian":"OG Super","harga_jual":8000},{"id":"FLX-052","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C21Y/C25Y OG SUPER","varian":"OG Super","harga_jual":8000},{"id":"FLX-053","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C21Y/C25Y","varian":"Standar","harga_jual":6000},{"id":"FLX-054","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C71/NOTE 70/NOTE 80/P4 LITE","varian":"Standar","harga_jual":6000},{"id":"FLX-055","cat":"sparepart","sub":"FLEXIBLE","merek":"OPPO / REALME","nama":"FLEX ON/OFF+VOL OPPO REALME C85 4G","varian":"Standar","harga_jual":7000},{"id":"FLX-056","cat":"sparepart","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A02S/A025/A025F/A03/A035/A035F OG SUPER","varian":"OG Super","harga_jual":8000},{"id":"FLX-057","cat":"sparepart","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A02S/A025/A025F/A03/A035/A035F","varian":"Standar","harga_jual":6000},{"id":"FLX-058","cat":"sparepart","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A03 CORE/A032/A032F","varian":"Standar","harga_jual":6000},{"id":"FLX-059","cat":"sparepart","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A10/A105F/A10E/A20E/A202F/A40S/A407F/M10/M105/M20/M205/M30/M305/M40/M405","varian":"Standar","harga_jual":7000},{"id":"FLX-060","cat":"sparepart","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A11/A115/M11/M115","varian":"Standar","harga_jual":6000},{"id":"FLX-061","cat":"sparepart","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A20/A30/A30S/A40/A50/A50S/A60","varian":"Standar","harga_jual":6000},{"id":"FLX-062","cat":"sparepart","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A21S/A217","varian":"Standar","harga_jual":7000},{"id":"FLX-063","cat":"sparepart","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG A51 2020/A515/A515F/A71 2020/A715","varian":"Standar","harga_jual":7000},{"id":"FLX-064","cat":"sparepart","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG GAL A06 4G/A065F","varian":"Standar","harga_jual":7000},{"id":"FLX-065","cat":"sparepart","sub":"FLEXIBLE","merek":"SAMSUNG","nama":"FLEX ON/OFF+VOL SAMSUNG GAL A07 4G/A075F","varian":"Standar","harga_jual":7000},{"id":"FLX-066","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO V15/S1 (CHINA)","varian":"Standar","harga_jual":7000},{"id":"FLX-067","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO V9/Y85/Z1","varian":"Standar","harga_jual":7000},{"id":"FLX-068","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y03/Y03T/Y18 4G/Y18E 4G/Y18I/Y18S 4G/Y18T 4G/Y28E 5G/Y28S 5G/T3 LITE 5G","varian":"Standar","harga_jual":6000},{"id":"FLX-069","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y11/Y12/Y12I/Y15/Y17 2019/Y3 OG SUPER","varian":"OG Super","harga_jual":8000},{"id":"FLX-070","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y11/Y12/Y12I/Y15/Y17 2019/Y3","varian":"Standar","harga_jual":7000},{"id":"FLX-071","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y12S/Y20 2020/Y20S","varian":"Standar","harga_jual":6000},{"id":"FLX-072","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y15S","varian":"Standar","harga_jual":6000},{"id":"FLX-073","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y16 2022 OG SUPER","varian":"OG Super","harga_jual":9000},{"id":"FLX-074","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y16 2022","varian":"Standar","harga_jual":7000},{"id":"FLX-075","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y19 2019/Y5S/U20","varian":"Standar","harga_jual":7000},{"id":"FLX-076","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y30/Y50","varian":"Standar","harga_jual":7000},{"id":"FLX-077","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y71","varian":"Standar","harga_jual":7000},{"id":"FLX-078","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y81","varian":"Standar","harga_jual":7000},{"id":"FLX-079","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y83","varian":"Standar","harga_jual":7000},{"id":"FLX-080","cat":"sparepart","sub":"FLEXIBLE","merek":"VIVO","nama":"FLEX ON/OFF+VOL VIVO Y91/Y91C/Y91I/Y93/Y93S/Y95/Y90/Y1S/U10","varian":"Standar","harga_jual":6000},{"id":"FLX-081","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI POCOPHONE M3/ REDMI 9T/9 POWER","varian":"Standar","harga_jual":6000},{"id":"FLX-082","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI POCOPHONE X3/X3 NFC/X3 PRO","varian":"Standar","harga_jual":7000},{"id":"FLX-083","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI 10/REDMI 10 PRIME","varian":"Standar","harga_jual":6000},{"id":"FLX-084","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI 15 4G/15 5G/POCO M7 4G/M7 PLUS 5G","varian":"Standar","harga_jual":7000},{"id":"FLX-085","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI 8/8A/8A PRO","varian":"Standar","harga_jual":6000},{"id":"FLX-086","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI 9/9 PRIME/POCO M2","varian":"Standar","harga_jual":7000},{"id":"FLX-087","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI 9A/9C/10A/10C/10 POWER/POCO C3/C31/C40","varian":"Standar","harga_jual":6000},{"id":"FLX-088","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI NOTE 10 4G/NOTE 10S/POCO M5S","varian":"Standar","harga_jual":6000},{"id":"FLX-089","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI NOTE 8 PRO","varian":"Standar","harga_jual":7000},{"id":"FLX-090","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI NOTE 9 PRO/NOTE 9S/POCO M2 PRO","varian":"Standar","harga_jual":6000},{"id":"FLX-091","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI NOTE 9/REDMI 10X 4G OG SUPER","varian":"OG Super","harga_jual":9000},{"id":"FLX-092","cat":"sparepart","sub":"FLEXIBLE","merek":"XIAOMI / REDMI / POCO","nama":"FLEX ON/OFF+VOL XIAOMI REDMI NOTE 9/REDMI 10X 4G","varian":"Standar","harga_jual":7000},{"id":"KPD-001","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 9 GREEN","varian":"Green","harga_jual":5000},{"id":"KPD-002","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 9 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-003","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 8 SILVER","varian":"Silver","harga_jual":5000},{"id":"KPD-004","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 8 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-005","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 8 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-006","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 7/NOTE 7 PRO BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-007","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 6/NOTE 6 PRO BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-008","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 5/REDMI NOTE 5 PRO BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-009","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 15 5G BLACK","varian":"Black","harga_jual":11000},{"id":"KPD-010","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 14 4G MIDNIGHT BLACK","varian":"Midnight Black","harga_jual":6000},{"id":"KPD-011","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI NOTE 13 4G BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-012","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI A1/A1 PLUS/A2/A2 PLUS BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-013","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 9A/9C GREEN","varian":"Green","harga_jual":5000},{"id":"KPD-014","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 9A/9C BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-015","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 9 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-016","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 9 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-017","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 8/8A BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-018","cat":"sparepart","sub":"KEYPAD","merek":"XIAOMI / REDMI / POCO","nama":"KEYPAD ON/OFF+VOL XIAOMI REDMI 8/8A BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-019","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y91/Y91C/Y93/Y95 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-020","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y81/Y83 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-021","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y71 GOLD","varian":"Gold","harga_jual":5000},{"id":"KPD-022","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y71 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-023","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y30/Y50 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-024","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y30/Y50 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-025","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y19 2019 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-026","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y11/Y12/Y15/Y17 RED","varian":"Red","harga_jual":5000},{"id":"KPD-027","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y11/Y12/Y15/Y17 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-028","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y11/Y12/Y15/Y17 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-029","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO Y02/Y02T BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-030","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V9/Y85 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-031","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V23E BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-032","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V20 BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-033","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V19 SILVER","varian":"Silver","harga_jual":6000},{"id":"KPD-034","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V15 SILVER","varian":"Silver","harga_jual":7000},{"id":"KPD-035","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V15 PRO BLUE","varian":"Blue","harga_jual":8000},{"id":"KPD-036","cat":"sparepart","sub":"KEYPAD","merek":"VIVO","nama":"KEYPAD ON/OFF+VOL VIVO V15 BLUE","varian":"Blue","harga_jual":8000},{"id":"KPD-037","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG M20/M205 BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-038","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG J730/J7 PRO/J530/J5 PRO/J3 PRO/J330 BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-039","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG GAL S20 FE 4G/G780F SILVER","varian":"Silver","harga_jual":7000},{"id":"KPD-040","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A53 5G/A536E/A73 5G/A736B BLACK","varian":"Black","harga_jual":7000},{"id":"KPD-041","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A52 4G/A525/5G/A526/A52S 5G/A528/A72 4G/A725 VIOLET","varian":"Violet","harga_jual":6000},{"id":"KPD-042","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A52 4G/A525/5G/A526/A52S 5G/A528/A72 4G/A725 SILVER","varian":"Silver","harga_jual":6000},{"id":"KPD-043","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A52 4G/A525/5G/A526/A52S 5G/A528/A72 4G/A725 BLACK","varian":"Black","harga_jual":7000},{"id":"KPD-044","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A51/A515/A515F/A71/A715 SILVER","varian":"Silver","harga_jual":5000},{"id":"KPD-045","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A51/A515/A515F/A71/A715 BLUE","varian":"Blue","harga_jual":6000},{"id":"KPD-046","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A51/A515/A515F/A71/A715 BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-047","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A34 5G/A346E/A54 5G/A546E VIOLET","varian":"Violet","harga_jual":6000},{"id":"KPD-048","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A34 5G/A346E/A54 5G/A546E SILVER","varian":"Silver","harga_jual":6000},{"id":"KPD-049","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A31/A315 SILVER","varian":"Silver","harga_jual":5000},{"id":"KPD-050","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A31/A315 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-051","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A21S/A217 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-052","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A20S/A207/A207F BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-053","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A20S/A207/A207F BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-054","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A20/A30/A30S/A40/A50/A50S/A70 GREEN","varian":"Green","harga_jual":6000},{"id":"KPD-055","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A20/A30/A30S/A40/A50/A50S/A70 BLUE","varian":"Blue","harga_jual":6000},{"id":"KPD-056","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A11/A115/M11/M115 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-057","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A10S/A107/A107F RED","varian":"Red","harga_jual":5000},{"id":"KPD-058","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A10S/A107/A107F BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-059","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A10/A105 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-060","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A05/A055F SILVER","varian":"Silver","harga_jual":5000},{"id":"KPD-061","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A05/A055F BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-062","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A04E/A042/A042F BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-063","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A04/A045/A045F BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-064","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A03 CORE/A032/A032F BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-065","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A02S/A025/A025F/A03/A035 BLUE","varian":"Blue","harga_jual":6000},{"id":"KPD-066","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A02S/A025/A025F/A03/A035 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-067","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A02/A022/A32 4G/A325/A42 BLUE","varian":"Blue","harga_jual":6000},{"id":"KPD-068","cat":"sparepart","sub":"KEYPAD","merek":"SAMSUNG","nama":"KEYPAD ON/OFF+VOL SAMSUNG A01/A015/A015F BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-069","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 7 4G GOLD","varian":"Gold","harga_jual":5000},{"id":"KPD-070","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 7 4G BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-071","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 6 5G BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-072","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 6 5G AURORA","varian":"Aurora","harga_jual":9000},{"id":"KPD-073","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 5F FANTASTIC PURPLE","varian":"Fantastic Purple","harga_jual":5000},{"id":"KPD-074","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 5F BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-075","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 5 4G/5G/RENO 6 4G/REALME GT MASTER SILVER","varian":"Silver","harga_jual":5000},{"id":"KPD-076","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 4F BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-077","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO RENO 3 BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-078","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C30 LIGHT BLUE","varian":"Light Blue","harga_jual":5000},{"id":"KPD-079","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C3 RED","varian":"Red","harga_jual":5000},{"id":"KPD-080","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C3 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-081","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C21Y/C25Y BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-082","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C21Y/C25Y BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-083","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C20/C21/C11 2021 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-084","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C20/C21/C11 2021 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-085","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C2 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-086","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C2 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-087","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C11 /C12/C15/C25 GREY","varian":"Grey","harga_jual":5000},{"id":"KPD-088","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C11 /C12/C15/C25 GREEN","varian":"Green","harga_jual":5000},{"id":"KPD-089","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C11 /C12/C15/C25 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-090","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME C11 /C12/C15/C25 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-091","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME 5I GREEN","varian":"Green","harga_jual":5000},{"id":"KPD-092","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME 5I BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-093","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME 5 PRO GREEN","varian":"Green","harga_jual":5000},{"id":"KPD-094","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO REALME 5 PRO BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-095","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F9 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-096","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F7 SILVER","varian":"Silver","harga_jual":5000},{"id":"KPD-097","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F7 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-098","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F5/A73/FIND 5/F5 YOUTH RED","varian":"Red","harga_jual":5000},{"id":"KPD-099","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F5/A73/FIND 5/F5 YOUTH GOLD","varian":"Gold","harga_jual":5000},{"id":"KPD-100","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F11 PRO PURPLE","varian":"Purple","harga_jual":5000},{"id":"KPD-101","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO F11 BLACK/MARBLE GREEN","varian":"Black/Marble Green","harga_jual":5000},{"id":"KPD-102","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A95 (CPH2365) SILVER","varian":"Silver","harga_jual":5000},{"id":"KPD-103","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A95 (CPH2365) BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-104","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A83 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-105","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A78 4G BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-106","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A78 4G AQUA GREEN","varian":"Aqua Green","harga_jual":5000},{"id":"KPD-107","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A74 4G BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-108","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A74 4G BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-109","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A71 GOLD","varian":"Gold","harga_jual":5000},{"id":"KPD-110","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A71 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-111","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A59T/F1S GOLD","varian":"Gold","harga_jual":5000},{"id":"KPD-112","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A53 2020 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-113","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A53 2020 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-114","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A5 2020/A9 2020 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-115","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A5 2020/A9 2020 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-116","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A3S 1853/REALME C1 RED","varian":"Red","harga_jual":5000},{"id":"KPD-117","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A3S 1853/REALME C1 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-118","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A3S 1853/REALME C1 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-119","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A3S 1803 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-120","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A3S 1803 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-121","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A39/A57 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-122","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A31 2020 WHITE","varian":"White","harga_jual":5000},{"id":"KPD-123","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A31 2020 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-124","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A1K RED","varian":"Red","harga_jual":5000},{"id":"KPD-125","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A1K BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-126","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A15/A15S SILVER","varian":"Silver","harga_jual":5000},{"id":"KPD-127","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A15/A15S BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-128","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A15/A15S BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-129","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A12/A5S/A7 SILVER","varian":"Silver","harga_jual":5000},{"id":"KPD-130","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A12/A5S/A7 RED","varian":"Red","harga_jual":5000},{"id":"KPD-131","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A12/A5S/A7 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-132","cat":"sparepart","sub":"KEYPAD","merek":"OPPO / REALME","nama":"KEYPAD ON/OFF+VOL OPPO A12/A5S/A7 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-133","cat":"sparepart","sub":"KEYPAD","merek":"ITEL","nama":"KEYPAD ON/OFF+VOL ITEL S25 ULTRA/S686LN SILVER","varian":"Silver","harga_jual":8000},{"id":"KPD-134","cat":"sparepart","sub":"KEYPAD","merek":"IPHONE","nama":"KEYPAD ON/OFF+VOL IPHONE XR BLACK","varian":"Black","harga_jual":16000},{"id":"KPD-135","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 7/X6515 LIGHT GREEN","varian":"Light Green","harga_jual":5000},{"id":"KPD-136","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 7/X6515 BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-137","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6/X6511 GREEN","varian":"Green","harga_jual":6000},{"id":"KPD-138","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6/X6511 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-139","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6/X6511 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-140","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6 HD/X6512 BLUE","varian":"Blue","harga_jual":6000},{"id":"KPD-141","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6 HD/X6512 BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-142","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 6 HD/X6512 AQUA SKY","varian":"Aqua Sky","harga_jual":6000},{"id":"KPD-143","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 5/X657 GREEN","varian":"Green","harga_jual":6000},{"id":"KPD-144","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 5/X657 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-145","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX SMART 4/4C/X653/X653C BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-146","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX NOTE 40S/X6850B BLACK","varian":"Black","harga_jual":8000},{"id":"KPD-147","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX NOTE 40 PRO/X6850 GOLD","varian":"Gold","harga_jual":8000},{"id":"KPD-148","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 9 PLAY/X680 PURPLE","varian":"Purple","harga_jual":5000},{"id":"KPD-149","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 9 PLAY/X680 GREEN","varian":"Green","harga_jual":5000},{"id":"KPD-150","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 9 PLAY/X680 BLUE","varian":"Blue","harga_jual":6000},{"id":"KPD-151","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 9 PLAY/X680 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-152","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 8/X650 BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-153","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 50 PRO PLUS/X6880 SILVER","varian":"Silver","harga_jual":8000},{"id":"KPD-154","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 50 PRO 4G/X6881 BLACK","varian":"Black","harga_jual":9000},{"id":"KPD-155","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 12I/X6653 GREEN","varian":"Green","harga_jual":5000},{"id":"KPD-156","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 12I/X6653 GOLD","varian":"Gold","harga_jual":5000},{"id":"KPD-157","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 12I/X6653 BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-158","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 11S/X6812 GREEN","varian":"Green","harga_jual":5000},{"id":"KPD-159","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 11S/X6812 BLACK","varian":"Black","harga_jual":6000},{"id":"KPD-160","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 11/X662 BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-161","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10S/X689/X689C BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-162","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10S/X689/X689C BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-163","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10/X682B LIGHT BLUE","varian":"Light Blue","harga_jual":5000},{"id":"KPD-164","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10/X682B BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-165","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10 PLAY/X688C/X688B BLUE","varian":"Blue","harga_jual":5000},{"id":"KPD-166","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX HOT 10 PLAY/X688C/X688B BLACK","varian":"Black","harga_jual":5000},{"id":"KPD-167","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX GT 20 PRO/X6871 SILVER","varian":"Silver","harga_jual":8000},{"id":"KPD-168","cat":"sparepart","sub":"KEYPAD","merek":"INFINIX / TECNO","nama":"KEYPAD ON/OFF+VOL INFINIX GT 20 PRO/X6871 BLACK","varian":"Black","harga_jual":8000},{"id":"LCD-001","cat":"sparepart","sub":"LCD","merek":"Infinix / itel / Tecno","nama":"LCD Infinix X6511 / KG5 / KG6K (Smart 6; X6511; X6511B; X6511E; X6511G; itel A49 (A661LRU); A58 (A661W); A58 Pro (A661WP); S17 (S661W); Spark 8 (KG6K); Spark Go 2022; KG5; KG5H; Pop 5 LTE (BD4/BD4A/BD4I); Pop 5 Pro (BD4J/BD4H))","varian":"Black OG Super","harga_jual":121000},{"id":"LCD-002","cat":"sparepart","sub":"LCD","merek":"Infinix / itel / Tecno / ZTE / Benco","nama":"LCD Infinix X6515 / X6512 / KG5K (Hot 12 Pro (X668/X668C); 12i (X665/X665B); 20i (X665C/X665E); 30i (X669); Smart 6 HD; X6512; 7; 7 HD (X6516); 7 Plus (X6517); itel A05s (A663L); A06 (A669W); A50 (A667L); A50C (A669L); A60/A60S (A662L); A70 (A665L); A90 (A6610L); P38 (P661W); S18 (S663L); P40 (P662L); P55 5G (P661N); S23 (S665L); Vision 3 (S661L/S661LN/S661LP); Vision 5 (S663LC); Tecno Spark Go 2023 (BF7); Spark 8C (KG5K/KG5J/KG5Q); 9 (KG5P); 9T (KH6); 10 (KI5Q); 10C (KI5K); 10 5G (KI8); Pop 6 Pro (BE8); 7 (BF6); 7 Pro (BF7); ZTE A34/A54/A35E; Benco V91)","varian":"Black OG Super","harga_jual":12500
