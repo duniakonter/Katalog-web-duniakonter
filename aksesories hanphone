@@ -634,7 +634,7 @@
     { id: "lcd-og-39", name: "LCD+TS Vivo (V20/V20 SE) V20 / V20 2021 / V20 SE / V21 4G / V21E 4G / V21E 5G / V23E 4G / V23E 5G / Y73S 5G / Y75 / Y71T / X50E / S7E 5G / S10E / S6 / T1 4G G1 Black (OG Super)", category: "LCD & Sparepart", cost: 120000, price: 130000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
     { id: "lcd-og-40", name: "LCD+TS Vivo (Y02) Y02T / Y02A / Y11 2023 Black (OG Super)", category: "LCD & Sparepart", cost: 103000, price: 113000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
     { id: "lcd-og-41", name: "LCD+TS Vivo (Y03) Y03 / Y03T / Y18 / Y18i / Y18E / Y18S / Y28S 5G / Y28E 5G / T3 Lite 5G / Z9 Lite 5G Black (OG Super)", category: "LCD & Sparepart", cost: 103000, price: 113000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
-    { id: "lcd-og-42", name: "LCD+TS Vivo (Y04/Y05) Y04 / Y04S / Y05 4G / Y05E / Y11 5G / Y11D / Y19 5G / Y19S 5G / Y19S GT 5G / Y19E / Y21 5G / Y29S 5G / Y29T 5G / Y50 5G / T4 Lite 5G / Z10 Lite 5G Black (OG Super)", category: "LCD & Sparepart", cost: 122000, price: 132000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-42", name: "LCD+TS Vivo (Y04/Y05) Y04 / Y04S / Y05 4G / Y05E / Y11 5G / Y11D / Y19 5G / Y19S 5G / Y19S GT 5G / Y19E / Y29S 5G / Y29T 5G / Y50 5G / T4 Lite 5G / Z10 Lite 5G Black (OG Super)", category: "LCD & Sparepart", cost: 122000, price: 132000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
     { id: "lcd-og-43", name: "LCD+TS Vivo (Y19) Y19 / Y5S / U20 / U3 / Z5i Black (OG Super)", category: "LCD & Sparepart", cost: 105000, price: 115000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
     { id: "lcd-og-44", name: "LCD+TS Vivo (Y20/Y21/Y22/Y33S/Y35/Y52S) Y01 / Y01A / Y02S / Y12A / Y12S / Y15A / Y15C / Y15S / Y16 / Y17S / Y20A / Y20i / Y20S / Y20T / Y21A / Y21S / Y21T / Y22S / Y51 / Y51A / Y53S 5G / Y56 5G / Y72 5G / Y75 5G / Y76 5G / T1 5G Black (OG Super)", category: "LCD & Sparepart", cost: 104000, price: 114000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
     { id: "lcd-og-45", name: "LCD+TS Vivo (Y3) Y17 / Y3 / Y12 / Y15 / Y12i / Y11 Black (OG Super)", category: "LCD & Sparepart", cost: 104000, price: 114000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
@@ -851,11 +851,82 @@
     { id: "kpd-168", name: "Keypad On/Off + Vol Infinix GT 20 Pro / X6871 Black", category: "Keypad", cost: 5000, price: 7000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" }
   ];
 
+  const AKSESORIS_CATALOG = [
+    // HF CAMPURAN (cuplikan utama + item READY/NEW)
+    { id: "hfc-001", name: "Handsfree Ori 100% Oppo, Konektor Type-C", category: "Audio & Baterai", cost: 0, price: 0, stock: 2500, img: "assets/aksesoris/hf-campuran.jpg", desc: "NEW • Harga PDF: Rp.180.000 (1 box isi 10pcs)" },
+    { id: "hfc-002", name: "Handsfree Ori 100% Vivo, Konektor Type-C", category: "Audio & Baterai", cost: 0, price: 0, stock: 2500, img: "assets/aksesoris/hf-campuran.jpg", desc: "NEW • Harga PDF: Rp.180.000 (1 box isi 10pcs)" },
+    { id: "hfc-003", name: "Handsfree Akg Oc", category: "Audio & Baterai", cost: 0, price: 6250, stock: 500, img: "assets/aksesoris/hf-campuran.jpg", desc: "NEW • Qty/koli: 500" },
+    { id: "hfc-004", name: "Handsfree Ori iphone18, Type-C", category: "Audio & Baterai", cost: 0, price: 14000, stock: 500, img: "assets/aksesoris/hf-campuran.jpg", desc: "READY • Qty/koli: 500" },
+    { id: "hfc-005", name: "Handsfree Ori 99% Ipod 3", category: "Audio & Baterai", cost: 0, price: 7000, stock: 500, img: "assets/aksesoris/hf-campuran.jpg", desc: "READY • Stok sedikit habisin" },
+    { id: "hfc-006", name: "HF JBL Konektor Type-C, CK-07", category: "Audio & Baterai", cost: 0, price: 14000, stock: 2000, img: "assets/aksesoris/hf-campuran.jpg", desc: "READY • Qty/koli: 2000" },
+    { id: "hfc-007", name: "HF JBL Konektor Type-C, CK-08", category: "Audio & Baterai", cost: 0, price: 14000, stock: 2000, img: "assets/aksesoris/hf-campuran.jpg", desc: "READY • Qty/koli: 2000" },
+    { id: "hfc-008", name: "HF Philips Konektor Type-C, CK-06", category: "Audio & Baterai", cost: 0, price: 14000, stock: 2000, img: "assets/aksesoris/hf-campuran.jpg", desc: "READY • Qty/koli: 2000" },
+    { id: "hfc-036", name: "H/F Ori 100% Ear Pods Usb-C", category: "Audio & Baterai", cost: 0, price: 30000, stock: 10, img: "assets/aksesoris/hf-campuran.jpg", desc: "READY • Qty/koli: 10" },
+    { id: "hfc-037", name: "H/F Ori 100% Ear Pods Lightning", category: "Audio & Baterai", cost: 0, price: 32500, stock: 10, img: "assets/aksesoris/hf-campuran.jpg", desc: "READY • Qty/koli: 10" },
+    { id: "hfc-038", name: "H/F Ori 100% Ear Pods 2in1 (Lightning, Type-C)", category: "Audio & Baterai", cost: 0, price: 32500, stock: 10, img: "assets/aksesoris/hf-campuran.jpg", desc: "READY • Qty/koli: 10" },
+    { id: "hfc-039", name: "Handsfree Pure Bass Type-C PM-59", category: "Audio & Baterai", cost: 0, price: 20000, stock: 1000, img: "assets/aksesoris/hf-campuran.jpg", desc: "READY • Qty/koli: 1000" },
+    { id: "hfc-040", name: "Handsfree Sports Type-C PM-60", category: "Audio & Baterai", cost: 0, price: 21500, stock: 1000, img: "assets/aksesoris/hf-campuran.jpg", desc: "READY • Qty/koli: 1000" },
+
+    // SPEAKER
+    { id: "spk-001", name: "Speaker Bluetooth Rgb T&G, TG-484", category: "Audio & Baterai", cost: 0, price: 260000, stock: 16, img: "assets/aksesoris/speaker.jpg", desc: "NEW • Qty/koli: 16" },
+    { id: "spk-002", name: "Speaker Bluetooth Rgb, WUF-W2", category: "Audio & Baterai", cost: 0, price: 160000, stock: 30, img: "assets/aksesoris/speaker.jpg", desc: "NEW • Qty/koli: 30" },
+    { id: "spk-003", name: "Speaker Bluetooth DV-1128", category: "Audio & Baterai", cost: 0, price: 60000, stock: 50, img: "assets/aksesoris/speaker.jpg", desc: "NEW • Qty/koli: 50" },
+    { id: "spk-004", name: "Speaker Bluetooth Mini J, M9", category: "Audio & Baterai", cost: 0, price: 30000, stock: 280, img: "assets/aksesoris/speaker.jpg", desc: "NEW • Bahan Metal" },
+    { id: "spk-005", name: "Speaker Bluetooth Mini J, M10", category: "Audio & Baterai", cost: 0, price: 30000, stock: 280, img: "assets/aksesoris/speaker.jpg", desc: "NEW • Bahan Metal" },
+    { id: "spk-006", name: "Speaker Bluetooth Mini J, M13", category: "Audio & Baterai", cost: 0, price: 30000, stock: 280, img: "assets/aksesoris/speaker.jpg", desc: "NEW • Bahan Metal" },
+    { id: "spk-009", name: "Speaker Bluetooth Rgb H102", category: "Audio & Baterai", cost: 0, price: 33500, stock: 100, img: "assets/aksesoris/speaker.jpg", desc: "NEW • Qty/koli: 100" },
+    { id: "spk-011", name: "Speaker Bluetooth T&G, TG-517", category: "Audio & Baterai", cost: 0, price: 57500, stock: 100, img: "assets/aksesoris/speaker.jpg", desc: "READY • Qty/koli: 100" },
+    { id: "spk-013", name: "Speaker Bluetooth Rgb, Box-003", category: "Audio & Baterai", cost: 0, price: 130000, stock: 60, img: "assets/aksesoris/speaker.jpg", desc: "READY • Qty/koli: 60" },
+    { id: "spk-022", name: "Speaker Bluetooth T&G, TG-104", category: "Audio & Baterai", cost: 0, price: 75000, stock: 50, img: "assets/aksesoris/speaker.jpg", desc: "READY • Qty/koli: 50" },
+    { id: "spk-023", name: "Speaker Bluetooth Rgb, Xtreem 3 Mini", category: "Audio & Baterai", cost: 0, price: 135000, stock: 30, img: "assets/aksesoris/speaker.jpg", desc: "READY • Qty/koli: 30" },
+    { id: "spk-036", name: "Speaker Bluetooth VIP-02", category: "Audio & Baterai", cost: 0, price: 150000, stock: 40, img: "assets/aksesoris/speaker.jpg", desc: "READY • Qty/koli: 40" },
+
+    // HOLDER
+    { id: "hld-001", name: "Holder Mobil Vango VA-18", category: "Aksesoris & Tempered", cost: 0, price: 25000, stock: 100, img: "assets/aksesoris/holder.jpg", desc: "NEW • Qty/koli: 100" },
+    { id: "hld-003", name: "Holder Mobil Dashboard PT-96", category: "Aksesoris & Tempered", cost: 0, price: 18000, stock: 100, img: "assets/aksesoris/holder.jpg", desc: "READY • Qty/koli: 100" },
+    { id: "hld-004", name: "Holder Mobil Dashboard PT-97", category: "Aksesoris & Tempered", cost: 0, price: 18000, stock: 100, img: "assets/aksesoris/holder.jpg", desc: "READY • Qty/koli: 100" },
+    { id: "hld-005", name: "Holder Stang Motor PT-77", category: "Aksesoris & Tempered", cost: 0, price: 15000, stock: 100, img: "assets/aksesoris/holder.jpg", desc: "READY • Qty/koli: 100" },
+    { id: "hld-010", name: "Holder Phone Bracket Magnetic, Vango VA-15", category: "Aksesoris & Tempered", cost: 0, price: 24000, stock: 100, img: "assets/aksesoris/holder.jpg", desc: "READY • Qty/koli: 100" },
+    { id: "hld-029", name: "Holder Phone Vakum Magnet, Vango VA-05", category: "Aksesoris & Tempered", cost: 0, price: 35000, stock: 100, img: "assets/aksesoris/holder.jpg", desc: "READY • Qty/koli: 100" },
+    { id: "hld-034", name: "Holder Phone Bracket Magnetic, Vango VA-12", category: "Aksesoris & Tempered", cost: 0, price: 75000, stock: 100, img: "assets/aksesoris/holder.jpg", desc: "READY • 3 pilihan warna" },
+
+    // BARANG CAMPURAN
+    { id: "cmp-001", name: "Remote Bluetooth R1 / R1S + Pack Plastik", category: "Aksesoris & Tempered", cost: 0, price: 5500, stock: 3400, img: "assets/aksesoris/campuran.jpg", desc: "NEW • Qty/koli: 3400" },
+    { id: "cmp-002", name: "Kipas Portable Cooling OUMITUO OMT-019", category: "Aksesoris & Tempered", cost: 0, price: 65000, stock: 50, img: "assets/aksesoris/campuran.jpg", desc: "READY • Qty/koli: 50" },
+    { id: "cmp-004", name: "Ice Kipas Portable 199 Level OUMITOU OMT-01", category: "Aksesoris & Tempered", cost: 0, price: 97500, stock: 50, img: "assets/aksesoris/campuran.jpg", desc: "READY • Qty/koli: 50" },
+    { id: "cmp-012", name: "Gembok Alarm", category: "Aksesoris & Tempered", cost: 0, price: 55000, stock: 100, img: "assets/aksesoris/campuran.jpg", desc: "READY • Qty/koli: 100" },
+    { id: "cmp-021", name: "Lampu Led Multifungsi + Perlengkapan Perkakas Tukang MX-5512", category: "Aksesoris & Tempered", cost: 0, price: 125000, stock: 48, img: "assets/aksesoris/campuran.jpg", desc: "READY • Qty/koli: 48" },
+    { id: "cmp-059", name: "PowerBank BMOT PT-22 16.800 MAH", category: "Audio & Baterai", cost: 0, price: 50000, stock: 50, img: "assets/aksesoris/campuran.jpg", desc: "READY • Qty/koli: 50" },
+    { id: "cmp-060", name: "PowerBank BMOT PT-11 8.800 MAH", category: "Audio & Baterai", cost: 0, price: 42500, stock: 50, img: "assets/aksesoris/campuran.jpg", desc: "READY • Qty/koli: 50" },
+
+    // HANDSFREE AT
+    { id: "hat-001", name: "HF Sony Magnet AT-036S", category: "Audio & Baterai", cost: 0, price: 19000, stock: 500, img: "assets/aksesoris/hf-at.jpg", desc: "READY • Qty/koli: 500" },
+    { id: "hat-002", name: "Handsfree Philips AT-036", category: "Audio & Baterai", cost: 0, price: 20000, stock: 500, img: "assets/aksesoris/hf-at.jpg", desc: "READY • Qty/koli: 500" },
+    { id: "hat-008", name: "Handsfree Ori 100% Oppo AT-185", category: "Audio & Baterai", cost: 0, price: 20000, stock: 500, img: "assets/aksesoris/hf-at.jpg", desc: "READY • Qty/koli: 500" },
+    { id: "hat-012", name: "Headset Konektor Type-C Sony-Skull CT-236", category: "Audio & Baterai", cost: 0, price: 22500, stock: 500, img: "assets/aksesoris/hf-at.jpg", desc: "READY • Qty/koli: 500" },
+    { id: "hat-013", name: "Headset Konektor Type-C Sony-Skull CT-237", category: "Audio & Baterai", cost: 0, price: 22500, stock: 500, img: "assets/aksesoris/hf-at.jpg", desc: "READY • Qty/koli: 500" },
+
+    // HF BLUETOOTH TWS
+    { id: "tws-001", name: "H/F Bluetooth OWS-103", category: "Audio & Baterai", cost: 0, price: 40000, stock: 500, img: "assets/aksesoris/tws.jpg", desc: "READY • Qty/koli: 500" },
+    { id: "tws-002", name: "H/F Bluetooth TWS M23", category: "Audio & Baterai", cost: 0, price: 32500, stock: 500, img: "assets/aksesoris/tws.jpg", desc: "READY • Qty/koli: 500" },
+    { id: "tws-005", name: "H/F Bluetooth TWS MAX80 Pro", category: "Audio & Baterai", cost: 0, price: 90000, stock: 500, img: "assets/aksesoris/tws.jpg", desc: "READY • Qty/koli: 500" },
+    { id: "tws-021", name: "HF Bluetooth J PM-56", category: "Audio & Baterai", cost: 0, price: 62500, stock: 500, img: "assets/aksesoris/tws.jpg", desc: "READY • Qty/koli: 500" },
+    { id: "tws-024", name: "HF Bluetooth JPM-55", category: "Audio & Baterai", cost: 0, price: 80000, stock: 100, img: "assets/aksesoris/tws.jpg", desc: "READY • Qty/koli: 100" },
+
+    // HF BANDO BLUETOOTH
+    { id: "bnd-001", name: "H/F Bando Bluetooth Y08", category: "Audio & Baterai", cost: 0, price: 27500, stock: 150, img: "assets/aksesoris/bando.jpg", desc: "NEW • Qty/koli: 150" },
+    { id: "bnd-002", name: "H/F Bando Bluetooth J PM-53", category: "Audio & Baterai", cost: 0, price: 75000, stock: 100, img: "assets/aksesoris/bando.jpg", desc: "READY • Qty/koli: 100" },
+    { id: "bnd-003", name: "H/F Bando Bluetooth J Rgb PM-51", category: "Audio & Baterai", cost: 0, price: 80000, stock: 100, img: "assets/aksesoris/bando.jpg", desc: "READY • Qty/koli: 100" },
+    { id: "bnd-004", name: "H/F Bando Bluetooth P47", category: "Audio & Baterai", cost: 0, price: 24000, stock: 160, img: "assets/aksesoris/bando.jpg", desc: "READY • Qty/koli: 160" },
+    { id: "bnd-005", name: "H/F Bando Bluetooth 262", category: "Audio & Baterai", cost: 0, price: 60000, stock: 100, img: "assets/aksesoris/bando.jpg", desc: "READY • Qty/koli: 100" }
+  ];
+
   const DEFAULT_PRODUCTS = [
     ...ANTI_GORES_CATALOG,
     ...FLEKSIBEL_CATALOG,
     ...LCD_CATALOG,
     ...KEYPAD_CATALOG,
+    ...AKSESORIS_CATALOG,
     { id: "p1", name: "Charger HP Fast Charging", category: "Charger & Kabel", cost: 24000, price: 35000, stock: 25, img: "", desc: "Adaptor charger harian stabil untuk kebutuhan konter dan pelanggan." },
     { id: "p2", name: "Kabel Data Type-C / Micro", category: "Charger & Kabel", cost: 9000, price: 15000, stock: 40, img: "", desc: "Kabel data kuat untuk charging dan transfer data." },
     { id: "p4", name: "LCD HP + Touchscreen Set", category: "LCD & Sparepart", cost: 115000, price: 155000, stock: 8, img: "", desc: "Sparepart LCD set untuk teknisi dan konter servis." }
@@ -907,14 +978,15 @@
   }
 
   function mergeSparepartCatalog() {
-    ["Anti Gores HP", "Anti Gores Tablet", "Fleksibel", "LCD & Sparepart", "Keypad"].forEach((cat) => {
+    ["Anti Gores HP", "Anti Gores Tablet", "Fleksibel", "LCD & Sparepart", "Keypad", "Aksesoris & Tempered", "Audio & Baterai"].forEach((cat) => {
       if (!state.config.categories.includes(cat)) state.config.categories.push(cat);
     });
     const catalogPool = [
       ...ANTI_GORES_CATALOG,
       ...FLEKSIBEL_CATALOG,
       ...LCD_CATALOG,
-      ...KEYPAD_CATALOG
+      ...KEYPAD_CATALOG,
+      ...AKSESORIS_CATALOG
     ];
     const existingIds = new Set(state.products.map((p) => p.id));
     let added = 0;
